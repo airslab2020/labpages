@@ -1,124 +1,241 @@
 ---
-title: When Gradient Optimization Is Not Enough: Dispersive and Anchoring Geometric Regularizer for Multimodal Learning
+title: Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning
 authors: Zixuan Xia, Hao Wang, Pengcheng Weng, Yanyu Qian, Yangxin Xu, William Dan, Fei Wang
-institution: University of Bern; Xi'an Jiaotong University; Nanyang Technological University
+institution: University of Neuchâtel; University of Bern; Nanyang Technological University; Xi'an Jiaotong University
 theme: Multimodal Learning
-summary: DAGR is a plug-and-play training-time geometric regularizer for multimodal learning. It preserves modality-specific diversity while bounding excessive paired cross-modal drift, improving audio-visual, image-text, and RF-based benchmarks with no inference-time overhead.
-cover: ./assets/figure-1-tsne-cremad.png
-coverAlt: t-SNE visualization of CREMA-D multimodal embeddings comparing baseline and DAGR.
-eyebrow: Publication
-paper: https://arxiv.org/abs/2601.21670
+summary: DAGR combines modality-wise representation diversity with bounded cross-modal agreement. Published in TMLR, December 2026, it is evaluated on seven benchmarks spanning classification, clustering, retrieval, and RF-based human activity recognition, without architectural changes or additional inference-time computation.
+cover: ./assets/tmlr-framework.png
+coverAlt: DAGR training objective and geometric properties, combining intra-modal dispersion with bounded cross-modal agreement
+eyebrow: TMLR · December 2026
+bodyClass: dagr-paper
+paper: https://openreview.net/pdf?id=KTyoKXSnva
 ---
 
 # Overview
 
-Multimodal fusion is often optimized by balancing gradients across modalities. This paper argues that balanced gradients are not enough: even when the task loss is well optimized, the intermediate representation geometry can still be underdetermined. Embeddings may collapse within a modality, or paired samples from different modalities may drift too far apart.
+How much should multimodal representations agree? Balancing losses or gradients can help different modalities learn, but it does not directly determine the geometry of their intermediate representations. Features within a modality can become overly concentrated, while forcing paired modalities into exact alignment can suppress potentially useful differences.
 
-**DAGR** introduces a training-time geometric regularizer for multimodal learning. It encourages each modality to maintain its own representation diversity while keeping paired cross-modal samples inside a bounded agreement band. The attached arXiv v3 PDF uses the title *Diverse via bounded Agreement: Geometric Regularization for Multimodal Fusion*; this page keeps the title used in the site publication list.
+**DAGR<sup>†</sup>** addresses this through **modality-wise diversity under bounded cross-modal agreement**. Its training-time objective encourages representations to remain diverse within each modality and penalizes paired cross-modal distances only when they exceed a tolerance. Once a pair is sufficiently close, the agreement penalty has zero gradient. The regularizer requires **no architectural changes, no additional trainable parameters, and no additional inference-time computation**.
 
-> Core idea: make multimodal representation geometry explicit - diverse within each modality, but bounded across paired modalities.
-
-<figure class="markdown-figure">
-  <img src="./assets/figure-1-tsne-cremad.png" alt="t-SNE visualization of intermediate embeddings on CREMA-D">
-  <figcaption>Figure 1 from the paper. DAGR produces more coherent semantic clusters and clearer audio-visual co-localization on CREMA-D.</figcaption>
-</figure>
-
-## Main Contributions
-
-- Identifies **geometry underdetermination** as a failure mode in supervised multimodal fusion.
-- Characterizes two representation-level issues: **intra-modal collapse** and **sample-level cross-modal drift**.
-- Proposes **DAGR**, a lightweight objective that combines modality-wise dispersion and agreement-band anchoring.
-- Demonstrates consistent improvements across audio-visual recognition, image-text clustering and retrieval, and RF-based multimodal perception.
-- Keeps deployment simple: DAGR adds no trainable inference module and no inference-time latency.
-
-## Method at a Glance
-
-DAGR is applied to normalized intermediate embeddings during training and removed at inference. It contains two complementary terms:
-
-- **Dispersion** spreads embeddings within each modality, reducing low-rank collapse and increasing effective representation diversity.
-- **Agreement-band anchoring** penalizes paired cross-modal embeddings only when their distance exceeds a tolerance radius, avoiding rigid always-on alignment.
-
-This design differs from methods that simply force all modalities to align. DAGR keeps modality-specific information useful while preventing paired observations from becoming geometrically inconsistent.
-
-## Quantitative Results
-
-The paper evaluates DAGR on six benchmarks: CREMA-D, Kinetics-Sounds, CUB Image-Captions for Clustering, Flickr30K, COCO, and XRF55. The following figures and tables are cropped directly from the PDF.
+The paper is published in **Transactions on Machine Learning Research (TMLR), December 2026**. [Read the paper](https://openreview.net/pdf?id=KTyoKXSnva) or visit its [OpenReview record](https://openreview.net/forum?id=KTyoKXSnva).
 
 <figure class="markdown-figure">
-  <img src="./assets/table-1-audio-visual-results.png" alt="Audio-visual classification results on CREMA-D and Kinetics-Sounds">
-  <figcaption>Table 1. On CREMA-D and Kinetics-Sounds, adding DAGR to DGL improves multimodal accuracy and strengthens most unimodal branches.</figcaption>
+  <a href="./assets/tmlr-framework.png" target="_blank" rel="noopener"><img src="./assets/tmlr-framework.png" width="1314" height="456" alt="Figure 1: DAGR adds diversity and bounded agreement losses to an existing multimodal training pipeline" decoding="async"></a>
+  <figcaption>Figure 1. DAGR's training objective and geometric properties. Diversity acts within modalities; the finite agreement radius controls when paired representations attract each other. Source: the TMLR paper, p. 2.</figcaption>
 </figure>
 
-For image-text clustering, DAGR improves the joint CUBICC clustering score while also improving image-only and caption-only representations. This suggests that the regularizer improves semantic organization, not only the final fused output.
+## Authors And Affiliations
+
+**Zixuan Xia<sup>1,*</sup>, Hao Wang<sup>4,*</sup>, Pengcheng Weng<sup>2,4,*</sup>, Yanyu Qian<sup>3,4</sup>, Yangxin Xu<sup>4</sup>, William Dan<sup>4</sup>, and Fei Wang<sup>4,†</sup>**
+
+1. Institute of Computer Science, University of Neuchâtel, Switzerland.
+2. Department of Informatics, University of Bern, Switzerland.
+3. College of Computing and Data Science, Nanyang Technological University, Singapore.
+4. AIRS Lab, School of Software Engineering, Xi'an Jiaotong University, China.
+
+**Equal contribution:** Zixuan Xia, Hao Wang, and Pengcheng Weng. **Corresponding author:** Fei Wang, [feynmanw@xjtu.edu.cn](mailto:feynmanw@xjtu.edu.cn).
+
+## At A Glance
+
+| Aspect | Scope |
+| --- | --- |
+| Core question | How can modalities agree without forcing their representations to coincide? |
+| Method | Within-modality RBF uniformity plus a finite-radius, squared-hinge agreement penalty |
+| Integration | Training-time regularization of normalized intermediate representations |
+| Benchmarks | CREMA-D, Kinetics-Sounds, URFunny, CUBICC, Flickr30K, COCO, XRF55 |
+| Tasks | Classification, clustering, and cross-modal retrieval |
+| Sensing evaluation | WiFi, mmWave, and RFID under X-Fi and COMPASS |
+| Deployment | Existing inference architecture is unchanged |
+
+## Method: Diversity Without Exact Alignment
+
+### Modality-Wise Diversity
+
+For regularization, each intermediate representation is normalized to the unit sphere. An RBF-based uniformity objective is computed separately within each modality, discouraging representations from concentrating in a small region. This is a modality-wise geometric objective, not a requirement to push every sample from every modality apart indiscriminately.
+
+Normalization is used for computing the regularizer; it does not replace the original task model or its prediction head. The selected intermediate representations must have the same dimensionality.
+
+### Bounded Cross-Modal Agreement
+
+For two paired, normalized representations, let <em>d</em> be their Euclidean distance and <em>τ</em> the allowed discrepancy. The pairwise penalty is:
+
+<div class="dagr-equation" role="math" aria-label="Agreement loss equals the square of the maximum of zero and distance minus the tolerance radius">
+  <em>ℓ</em><sub>a</sub>(<em>d</em>) = [max(0, <em>d</em> − <em>τ</em>)]<sup>2</sup>
+</div>
+
+- **Inside the radius:** when <em>d</em> ≤ <em>τ</em>, there is no agreement force.
+- **Outside the radius:** attraction grows with the excess distance.
+- **At τ = 0:** the penalty becomes ordinary squared-distance alignment.
+- **At τ = 2:** the agreement term is disabled because distances between unit-normalized vectors cannot exceed 2.
+
+The radius is a **distance budget**, not a target distance. It removes alignment pressure for sufficiently close pairs rather than simply weakening attraction everywhere. The agreement term is averaged over paired samples and modality pairs; when only one modality is available, it is set to zero while the diversity term remains.
+
+### Training And Radius Selection
+
+The fixed-weight objective adds the diversity and agreement losses to the original task loss. An optional DGL-based Pareto weighting scheme combines their gradients; inactive gradients are handled explicitly so that a zero agreement gradient does not automatically eliminate an active diversity contribution.
+
+The paper also evaluates an adaptive radius: the median paired distance in each mini-batch is smoothed with an exponential moving average. This reduces the need to search for a fixed radius, although tuned fixed radii perform better in the reported CREMA-D and Kinetics-Sounds experiments.
+
+## Seven Benchmarks, Three Task Families
+
+### Audio-Visual And Three-Modal Recognition
+
+Adding DAGR to DGL improves multimodal accuracy from **77.65% to 79.40% on CREMA-D** and from **75.44% to 77.15% on Kinetics-Sounds**. On the language-audio-visual **URFunny** benchmark, the reported multimodal F1 increases from **68.27 to 69.11**. These are absolute gains of 1.75, 1.71, and 0.84 percentage points, respectively.
 
 <figure class="markdown-figure">
-  <img src="./assets/table-2-cubicc-clustering.png" alt="CUBICC image-text clustering results">
-  <figcaption>Table 2. DAGR improves CUBICC clustering metrics over DCMEM across image-only, caption-only, and joint representations.</figcaption>
+  <a href="./assets/tmlr-classification.png" target="_blank" rel="noopener"><img src="./assets/tmlr-classification.png" width="1422" height="606" alt="Table 1: audio, visual, and multimodal results on CREMA-D and Kinetics-Sounds, and multimodal F1 on URFunny" loading="lazy" decoding="async"></a>
+  <figcaption>Table 1. Classification and F1 results. CREMA-D and Kinetics-Sounds results use three seeds; unimodal branches are evaluated from the jointly trained checkpoint by zeroing the other modality's embedding. Source: p. 5.</figcaption>
 </figure>
 
-For CLIP-based retrieval, DAGR produces consistent gains across Flickr30K and COCO on ViT-B/16, ViT-L/14, and ViT-L/14-336 backbones.
+### Image-Text Clustering
+
+On **CUBICC**, adding DAGR to DCMEM raises joint clustering accuracy from **86.7% to 90.2%**, NMI from **78.4 to 79.7**, and ARI from **72.2 to 74.6**. Image-only and caption-only representations also improve. The CUBICC configuration uses **τ = 0**, so this result supports the combined regularization framework, not a specific advantage of a positive agreement radius.
 
 <figure class="markdown-figure">
-  <img src="./assets/table-3-image-text-retrieval.png" alt="Image-text retrieval results on Flickr30K and COCO">
-  <figcaption>Table 3. DAGR improves most image-to-text and text-to-image Recall@1/5/10 metrics on Flickr30K and COCO.</figcaption>
+  <a href="./assets/tmlr-clustering.png" target="_blank" rel="noopener"><img src="./assets/tmlr-clustering.png" width="1422" height="600" alt="Table 2: CUBICC image-only, caption-only, and joint clustering ACC, NMI, and ARI" loading="lazy" decoding="async"></a>
+  <figcaption>Table 2. Clustering results using the DCMEM framework. Source: p. 5.</figcaption>
 </figure>
 
-The XRF55 experiment connects this paper to RF-based human perception. Under the X-Fi benchmark protocol, DAGR improves every evaluated modality setting, including radar-only and multimodal fusion inputs.
+### CLIP-Based Retrieval
+
+The retrieval experiments evaluate both directions on **Flickr30K** and **COCO**. Flickr30K image-to-text R@1 increases from **86.2 to 87.2**, while text-to-image R@1 increases from **72.9 to 75.1**. On COCO, the corresponding changes are **79.9 to 81.9** and **65.0 to 68.0**. Recall@5 and Recall@10 also improve in the reported table.
 
 <figure class="markdown-figure">
-  <img src="./assets/table-4-xrf55-results.png" alt="XRF55 RF-based multimodal perception results">
-  <figcaption>Table 4. On XRF55, DAGR improves RGB, Wi-Fi, RF, and multimodal combinations under the X-Fi protocol.</figcaption>
+  <a href="./assets/tmlr-retrieval.png" target="_blank" rel="noopener"><img src="./assets/tmlr-retrieval.png" width="1422" height="426" alt="Table 3: CLIP versus CLIP plus DAGR for image-to-text and text-to-image retrieval on Flickr30K and COCO" loading="lazy" decoding="async"></a>
+  <figcaption>Table 3. Image-text retrieval, reported as Recall@1, Recall@5, and Recall@10. Source: p. 6.</figcaption>
 </figure>
 
-## Geometry Diagnostics and Ablations
+## XRF55: Multimodal Human Activity Recognition
 
-The paper also checks whether the gains come from the intended geometry rather than from generic normalization or alignment. On CREMA-D, DAGR improves semantic margin, preserves effective rank, and keeps cross-modal drift bounded.
+The sensing experiments use **mmWave, WiFi, and RFID** from [XRF55](https://aiotgroup.github.io/XRF55/), covering all seven nonempty modality combinations. DAGR is added separately to **X-Fi** and [COMPASS](../compass-complete-multimodal-fusion-via-proxy-tokens-and-shared-spaces-for-ubiquitous-sensing/index.html), retaining each framework's training setup.
+
+| Configuration | X-Fi baseline | X-Fi + DAGR | COMPASS baseline | COMPASS + DAGR |
+| --- | ---: | ---: | ---: | ---: |
+| mmWave | 82.33 | 83.57 | 88.55 | 90.56 |
+| WiFi | 64.62 | 67.36 | 77.27 | 83.59 |
+| RFID | 41.60 | 42.54 | 44.23 | 49.18 |
+| mmWave + WiFi | 89.92 | 90.74 | 91.86 | 94.38 |
+| mmWave + RFID | 83.76 | 85.84 | 89.91 | 90.58 |
+| WiFi + RFID | 67.49 | 67.95 | 74.55 | 80.82 |
+| All three | 90.09 | 91.01 | 90.45 | 95.00 |
+| Average across seven configurations | 74.26 | 75.57 | 79.55 | 83.44 |
+
+All values are accuracy (%). The average gains are **+1.31 points for X-Fi** and **+3.89 points for COMPASS**; these averages combine seven modality configurations and should not be confused with the all-three-modality result. Appendix Table 13 lists three seeds for X-Fi and one seed for COMPASS, so the two columns do not have identical repeat-count evidence.
 
 <figure class="markdown-figure">
-  <img src="./assets/figure-2-geometry-diagnostics.png" alt="Training-time geometry diagnostics on CREMA-D">
-  <figcaption>Figure 2. Geometry diagnostics show the role of DAGR in improving semantic separation while avoiding excessive cross-modal drift.</figcaption>
+  <a href="./assets/tmlr-xrf55.png" target="_blank" rel="noopener"><img src="./assets/tmlr-xrf55.png" width="1422" height="567" alt="Table 4: all seven XRF55 modality configurations under X-Fi and COMPASS, with their DAGR variants and absolute gains" loading="lazy" decoding="async"></a>
+  <figcaption>Table 4. XRF55 results under two multimodal sensing frameworks. Source: p. 6.</figcaption>
 </figure>
 
-DAGR is compared with objective controls including always-on alignment, VICReg-style regularization, Barlow Twins-style decorrelation, unit-sphere normalization, and UniAlign-style contrastive alignment.
+## Representation Geometry
+
+The paper measures class separation, nearest-neighbor purity, participation-ratio effective rank, paired drift, and agreement-band violations. These diagnostics distinguish a broad representation space from indiscriminate dispersion. On URFunny with AGM, for example, effective rank increases from **12.58 to 14.20** while paired drift decreases from **1.42 to 0.49**.
 
 <figure class="markdown-figure">
-  <img src="./assets/table-5-objective-controls.png" alt="Objective control results for DAGR">
-  <figcaption>Table 5. Bounded agreement is not reproduced by normalization, rigid alignment, or generic invariance objectives alone.</figcaption>
+  <a href="./assets/tmlr-geometry.png" target="_blank" rel="noopener"><img src="./assets/tmlr-geometry.png" width="1422" height="366" alt="Table 5: class separation, kNN purity, effective rank, paired drift, band violations, and task metrics" loading="lazy" decoding="async"></a>
+  <figcaption>Table 5. Geometry diagnostics on CREMA-D and URFunny. The task scores in this diagnostic table are single-run values, separate from the main benchmark averages. Source: p. 7.</figcaption>
 </figure>
-
-The component ablation confirms that dispersion and anchoring play complementary roles. Dispersion alone improves representation diversity, while anchoring controls the cross-modal drift that pure dispersion can increase.
 
 <figure class="markdown-figure">
-  <img src="./assets/table-6-component-ablation.png" alt="Component-wise ablation of DAGR on CREMA-D and Kinetics-Sounds">
-  <figcaption>Table 6. The full DAGR objective gives the strongest multimodal performance when dispersion and agreement-band anchoring are used together.</figcaption>
+  <a href="./assets/tmlr-tsne.png" target="_blank" rel="noopener"><img src="./assets/tmlr-tsne.png" width="1410" height="636" alt="Figure 2: class-wise CREMA-D t-SNE representations comparing DGL and DGL with DAGR" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 2. Qualitative representation visualization, complementing the numerical geometry diagnostics. Source: p. 7.</figcaption>
 </figure>
 
-## Takeaways
+## Plug-In Generality And Robustness
 
-- Gradient-level balancing does not fully determine representation geometry.
-- DAGR makes geometry an explicit training objective for multimodal learning.
-- The method is plug-and-play and incurs no inference-time cost.
-- The same bounded-agreement principle transfers across audio-visual, image-text, and RF-based wireless sensing benchmarks.
+### Across Optimization Methods
+
+On CREMA-D, adding DAGR improves **17 of 18** backbone-modality settings across six optimization methods; the remaining audio-only case decreases by 0.17 points. On URFunny, all nine evaluated methods improve in F1-Macro, with gains ranging from **0.30 to 4.63 points**.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-generality.png" target="_blank" rel="noopener"><img src="./assets/tmlr-generality.png" width="1410" height="645" alt="Figure 4: DAGR added to six CREMA-D optimization baselines and nine URFunny methods" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 4. Cross-framework evaluation on two- and three-modal benchmarks. Source: p. 9.</figcaption>
+</figure>
+
+### Training-Time Modality Imbalance
+
+The imbalance experiment reduces audio or visual availability during training and evaluates on a **fully observed test set**. Under 20% audio availability, multimodal accuracy improves by **2.2 points** and the audio-only branch by **4.1 points**. Results become mixed under extreme audio scarcity, so regularization should not be interpreted as a replacement for missing supervision.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-modality-imbalance.png" target="_blank" rel="noopener"><img src="./assets/tmlr-modality-imbalance.png" width="1413" height="609" alt="Figure 5: performance when audio or visual observations are masked during training, with complete test inputs" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 5. Training-time asymmetric modality availability, with standard deviations over three seeds. This differs from the test-time degradation experiments in the appendix. Source: p. 9.</figcaption>
+</figure>
+
+### Noisy Image-Text Correspondence
+
+Here, training pairs are randomly mismatched while retrieval is evaluated on clean test pairs. The full CLIP + DAGR framework improves over CLIP at every reported corruption level. However, a matched comparison of exact and bounded agreement gives noise-averaged mean R@1 values of **77.87 and 77.94**. The framework's robustness gains therefore cannot be attributed to the finite radius alone.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-noisy-correspondence.png" target="_blank" rel="noopener"><img src="./assets/tmlr-noisy-correspondence.png" width="1413" height="684" alt="Figure 6: clean-test retrieval under increasing fractions of mismatched image-text training pairs" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 6. Correspondence-corruption robustness on Flickr30K and COCO, a distinct protocol from missing input modalities. Source: p. 10.</figcaption>
+</figure>
+
+## What The Controlled Experiments Show
+
+### Exact Versus Bounded Agreement
+
+Table 6 holds the dispersion regularizer and training setup fixed while varying agreement. Under agreement weights of **0.5, 2, and 8**, a radius of 0.5 yields mean CREMA-D accuracy gains of **0.71, 2.73, and 1.99 points** over exact alignment, respectively, across five paired seeds. The larger improvements under stronger alignment pressure support the motivation for limiting excessive attraction.
+
+These results are configuration-dependent. Additional comparisons in Appendix Table 14 have confidence intervals that include zero; a positive radius is not established as universally superior to exact alignment.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-radius-controls.png" target="_blank" rel="noopener"><img src="./assets/tmlr-radius-controls.png" width="1422" height="399" alt="Table 6: radius sensitivity and five-seed controlled exact versus bounded alignment comparisons" loading="lazy" decoding="async"></a>
+  <figcaption>Table 6. Agreement-radius controls, distinct from the main benchmark configurations. Source: p. 11.</figcaption>
+</figure>
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-adaptive-radius.png" target="_blank" rel="noopener"><img src="./assets/tmlr-adaptive-radius.png" width="1422" height="294" alt="Table 7: fixed and online adaptive radii versus DGL on CREMA-D and Kinetics-Sounds" loading="lazy" decoding="async"></a>
+  <figcaption>Table 7. Adaptive radius estimation improves over DGL without a fixed-radius search, but trails the tuned fixed-radius setting. Source: p. 11.</figcaption>
+</figure>
+
+### Alternative Objectives And Component Ablations
+
+The comparison includes naive alignment, VICReg-style regularization, Barlow Twins-style decorrelation, unit-sphere normalization, and a task-adapted UniAlign-style objective. DAGR has the highest multimodal accuracy on CREMA-D in this table, while **Barlow Twins-style performs best on Kinetics-Sounds**. The relative ranking depends on the dataset.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-objective-controls.png" target="_blank" rel="noopener"><img src="./assets/tmlr-objective-controls.png" width="1422" height="519" alt="Table 8: comparison with five alternative geometric objectives under the DGL backbone" loading="lazy" decoding="async"></a>
+  <figcaption>Table 8. Objective-level controls with means and standard deviations. Source: p. 12.</figcaption>
+</figure>
+
+The component ablation separately enables diversity, agreement, and both. Their combination gives the highest multimodal accuracy on the two audio-visual datasets and the highest clean/noise-averaged Flickr30K mean R@1 in this comparison. Individual unimodal branches can favor a single term, and the combined gain over diversity alone is small on Kinetics-Sounds.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-component-ablation.png" target="_blank" rel="noopener"><img src="./assets/tmlr-component-ablation.png" width="1422" height="489" alt="Table 9: separate and combined diversity and agreement losses for classification and retrieval" loading="lazy" decoding="async"></a>
+  <figcaption>Table 9. Component ablations. Flickr30K Noise Avg. averages 0%, 20%, 40%, and 60% correspondence corruption. Source: p. 12.</figcaption>
+</figure>
+
+## Training Cost And Deployment
+
+The regularizer uses vectorized tensor operations and introduces **no additional trainable parameters**. Computing the auxiliary terms can increase training time: the paper reports moderate overhead on CREMA-D and CUBICC and nearly unchanged runtime on XRF55. The regularizer is disabled at inference, leaving the original model's deployment computation unchanged.
+
+<figure class="markdown-figure">
+  <a href="./assets/tmlr-runtime.png" target="_blank" rel="noopener"><img src="./assets/tmlr-runtime.png" width="1422" height="465" alt="Figure 8: baseline and DAGR training runtime on CREMA-D, XRF55, and CUBICC" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 8. Training-runtime comparisons using matched hardware and settings within each dataset. Batch sizes are 64 for CREMA-D/CUBICC and 128 for XRF55. Source: p. 27.</figcaption>
+</figure>
+
+## Scope And Limitations
+
+- Evidence primarily covers **medium-scale discriminative tasks**; large-scale foundation models and generative applications remain future work.
+- A better effective rank or reduced paired drift does not directly prove that all task-relevant modality-specific information has been preserved.
+- The benefit of bounded agreement depends on the task, regularization strength, and radius. It is not a universal replacement for exact alignment.
+- Better benchmark robustness does not establish deployment safety. Human sensing and emotion recognition still require privacy protection, informed consent, and careful treatment of surveillance risks.
 
 ## Resources
 
-- [arXiv paper](https://arxiv.org/abs/2601.21670)
-- [Figure 1: t-SNE visualization](./assets/figure-1-tsne-cremad.png)
-- [Table 1: audio-visual classification](./assets/table-1-audio-visual-results.png)
-- [Table 2: CUBICC clustering](./assets/table-2-cubicc-clustering.png)
-- [Table 3: image-text retrieval](./assets/table-3-image-text-retrieval.png)
-- [Table 4: XRF55 results](./assets/table-4-xrf55-results.png)
-- [Figure 2: geometry diagnostics](./assets/figure-2-geometry-diagnostics.png)
-- [Table 5: objective controls](./assets/table-5-objective-controls.png)
-- [Table 6: component ablation](./assets/table-6-component-ablation.png)
+- [TMLR paper PDF](https://openreview.net/pdf?id=KTyoKXSnva)
+- [OpenReview publication record](https://openreview.net/forum?id=KTyoKXSnva)
+- [Earlier arXiv versions](https://arxiv.org/abs/2601.21670)
+- [XRF55 dataset](https://aiotgroup.github.io/XRF55/)
+- [COMPASS paper page](../compass-complete-multimodal-fusion-via-proxy-tokens-and-shared-spaces-for-ubiquitous-sensing/index.html)
 
 ## Citation
 
 ```bibtex
-@article{xia2026gradient,
-  title = {When Gradient Optimization Is Not Enough: Dispersive and Anchoring Geometric Regularizer for Multimodal Learning},
+@article{xia2026diversity,
+  title = {Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning},
   author = {Xia, Zixuan and Wang, Hao and Weng, Pengcheng and Qian, Yanyu and Xu, Yangxin and Dan, William and Wang, Fei},
-  journal = {arXiv preprint arXiv:2601.21670},
-  year = {2026}
+  journal = {Transactions on Machine Learning Research},
+  year = {2026},
+  url = {https://openreview.net/forum?id=KTyoKXSnva}
 }
 ```

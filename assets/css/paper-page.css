@@ -87,6 +87,57 @@ code {
   font-size: 0.96em;
 }
 
+.dagr-paper .paper-hero-copy h1 {
+  font-size: 3rem;
+  line-height: 1.15;
+}
+
+.dagr-paper .paper-hero-copy,
+.dagr-paper .paper-hero-side,
+.dagr-paper .paper-article,
+.dagr-paper .paper-pill {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.dagr-paper .paper-hero-copy h1,
+.dagr-paper .paper-eyebrow,
+.dagr-paper .paper-article h1,
+.dagr-paper .paper-article h2,
+.dagr-paper .paper-article h3 {
+  letter-spacing: 0;
+}
+
+.dagr-paper .paper-panel,
+.dagr-paper .markdown-figure img {
+  border-radius: 8px;
+}
+
+.dagr-paper .markdown-figure img {
+  width: 100%;
+  height: auto;
+}
+
+.dagr-paper .markdown-table-wrap {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
+.dagr-paper .dagr-equation {
+  padding: 16px;
+  border-left: 3px solid #49766a;
+  background: #f1f7f5;
+  overflow-x: auto;
+  font-family: Georgia, serif;
+}
+
+@media (max-width: 640px) {
+  .dagr-paper .paper-hero-copy h1 {
+    font-size: 2.1rem;
+  }
+}
+
 img {
   display: block;
   max-width: 100%;

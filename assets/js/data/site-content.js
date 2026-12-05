@@ -99,6 +99,13 @@
     ],
     news: [
       {
+        date: "Dec 2026",
+        title: "One paper accepted to TMLR: Diversity through Bounded Agreement",
+        summary:
+          "Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning has been accepted to Transactions on Machine Learning Research (TMLR). DAGR combines modality-wise diversity with bounded cross-modal agreement, with evaluation on seven multimodal benchmarks and no additional inference-time computation.",
+        slug: "when-gradient-optimization-is-not-enough-dispersive-and-anchoring-geometric-regularizer-for-multimodal-learning"
+      },
+      {
         category: "bad",
         date: "Nov 2026",
         title: "One paper rejected in the second round of ACM MobiCom 2027",
@@ -2812,6 +2819,19 @@
   };
 
   SiteContent.publicationManualNotes = {
+    "when-gradient-optimization-is-not-enough-dispersive-and-anchoring-geometric-regularizer-for-multimodal-learning": {
+      institution: "University of Neuchâtel; University of Bern; Nanyang Technological University; Xi'an Jiaotong University",
+      summary:
+        "DAGR is a lightweight training-time geometric regularizer that combines modality-wise diversity with bounded cross-modal agreement. It is evaluated on seven benchmarks spanning classification, clustering, retrieval, and RF-based human activity recognition without architectural changes or additional inference-time computation.",
+      bullets: [
+        "Controls representation geometry through within-modality diversity and a finite-radius cross-modal agreement penalty.",
+        "Evaluates seven multimodal benchmarks, including XRF55 with X-Fi and COMPASS.",
+        "Studies agreement radii, geometry diagnostics, modality imbalance, and noisy correspondences."
+      ],
+      paperUrl: "https://openreview.net/pdf?id=KTyoKXSnva",
+      citation:
+        "@article{xia2026diversity,\n  title = {Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning},\n  author = {Xia, Zixuan and Wang, Hao and Weng, Pengcheng and Qian, Yanyu and Xu, Yangxin and Dan, William and Wang, Fei},\n  journal = {Transactions on Machine Learning Research},\n  year = {2026},\n  url = {https://openreview.net/forum?id=KTyoKXSnva}\n}"
+    },
     "lagattention-modeling-temporal-asynchrony-in-multivariate-time-series-forecasting": {
       institution: "Xi'an Jiaotong University; Beijing Normal-Hong Kong Baptist University",
       summary:
