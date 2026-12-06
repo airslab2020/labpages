@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU - XJTU AIRS Lab</title>
-  <meta name="description" content="mmEgoHand is an egocentric hand perception system that fuses head-mounted mmWave radar and IMU data to estimate 3D hand keypoints and support downstream VR-style gesture recognition without relying on cameras at inference time.">
+  <meta name="description" content="Accepted to IEEE TMC, mmEgoHand fuses head-mounted mmWave radar and IMU signals to estimate one- and two-hand poses and recognize eight interaction gestures. The updated study reports 93.46% gesture accuracy in controlled, quasi-stationary conditions, alongside pose-label analysis, participant-level LOSO evaluation, and CPU/Jetson profiling.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../assets/css/paper-page.css">
 </head>
-<body>
+<body class="mmegohand-paper">
   <header class="paper-header">
     <div class="paper-shell paper-nav-shell">
       <a class="paper-brand" href="../../index.html">
@@ -29,30 +29,30 @@
     <section class="paper-hero">
       <div class="paper-shell paper-hero-grid">
         <div class="paper-hero-copy">
-          <p class="paper-eyebrow">Publication</p>
+          <p class="paper-eyebrow">IEEE TMC · Accepted</p>
           <h1>mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU</h1>
-          <p class="paper-subtitle">Yizhe Lv, Tingting Zhang, Zhijian Wang, Yunpeng Song, Han Ding, Jinsong Han, Fei Wang</p>
+          <p class="paper-subtitle">Yizhe Lv, Zhijian Wang, Tingting Zhang, Yunpeng Song, Han Ding, Jinsong Han, Fei Wang</p>
           <div class="paper-meta-row">
-            <span class="paper-pill">arXiv preprint arXiv:2501.13805, 2025</span>
-            <span class="paper-pill">2025</span>
+            <span class="paper-pill">IEEE Transactions on Mobile Computing (TMC), accepted 2026</span>
+            <span class="paper-pill">2026</span>
             <span class="paper-pill">Egocentric mmWave Sensing</span>
-            <span class="paper-pill">XJTU, ZJU</span>
+            <span class="paper-pill">Xi&#39;an Jiaotong University; Zhejiang University</span>
           </div>
-          <p class="paper-summary">mmEgoHand is an egocentric hand perception system that fuses head-mounted mmWave radar and IMU data to estimate 3D hand keypoints and support downstream VR-style gesture recognition without relying on cameras at inference time.</p>
+          <p class="paper-summary">Accepted to IEEE TMC, mmEgoHand fuses head-mounted mmWave radar and IMU signals to estimate one- and two-hand poses and recognize eight interaction gestures. The updated study reports 93.46% gesture accuracy in controlled, quasi-stationary conditions, alongside pose-label analysis, participant-level LOSO evaluation, and CPU/Jetson profiling.</p>
           <div class="paper-link-row">
             <a class="paper-link-chip" href="../../publications.html">Back to publications</a>
-            <a class="paper-link-chip" href="https://github.com/WhisperYi/mmVR">Code</a>
+            <a class="paper-link-chip" href="https://github.com/airslab2020/mmEgoHand">Code</a>
             <a class="paper-link-chip" href="https://arxiv.org/abs/2501.13805">Paper</a>
           </div>
         </div>
         <aside class="paper-hero-side">
           <div class="paper-panel paper-figure-card">
             <p class="paper-eyebrow">Cover / Teaser</p>
-            <img src="./assets/mmegohand-overview.png" alt="mmEgoHand head-mounted mmWave radar and IMU overview">
+            <img src="./assets/tmc-overview.png" alt="mmEgoHand head-mounted radar and IMU sensing concept for one- and two-hand interaction">
           </div>
           <aside class="paper-panel paper-side-note">
             <p class="paper-eyebrow">Affiliation</p>
-            <p>XJTU, ZJU</p>
+            <p>Xi&#39;an Jiaotong University; Zhejiang University</p>
           </aside>
         </aside>
       </div>
@@ -63,7 +63,7 @@
         <div class="paper-metric-grid">
           <article class="paper-panel paper-metric-card">
             <strong>Venue</strong>
-            <p>arXiv preprint arXiv:2501.13805, 2025</p>
+            <p>IEEE Transactions on Mobile Computing (TMC), accepted 2026</p>
           </article>
           <article class="paper-panel paper-metric-card">
             <strong>Theme</strong>
@@ -71,7 +71,7 @@
           </article>
           <article class="paper-panel paper-metric-card">
             <strong>Institution</strong>
-            <p>XJTU, ZJU</p>
+            <p>Xi&#39;an Jiaotong University; Zhejiang University</p>
           </article>
         </div>
       </div>
@@ -81,206 +81,383 @@
       <div class="paper-shell">
         <article class="paper-panel paper-article">
           <h1>Overview</h1>
-<p>Most mmWave-based pose estimation systems use fixed front-facing radar deployments. They work when the user stays in a predefined sensing volume, but that assumption is awkward for VR interaction, skill digitization, robotic teleoperation, and mobile hand-centric interfaces. <strong>mmEgoHand</strong> moves the radar onto the user's head and targets a more difficult problem: estimating fine-grained one-hand and two-hand 3D hand poses from an egocentric viewpoint.</p>
-<p>The system fuses a head-mounted <strong>TI IWR6843 mmWave radar</strong> with an <strong>IMU</strong>. The radar captures hand-reflected signals, while the IMU records head motion so the model can compensate for egocentric viewpoint instability. A camera is used only during dataset collection to generate training labels with MediaPipe; it is not used at inference time.</p>
-<p>The institution field is abbreviated at the university level: <strong>XJTU</strong> and <strong>ZJU</strong>.</p>
+<p><strong>mmEgoHand</strong> has been accepted to <strong>IEEE Transactions on Mobile Computing (TMC)</strong>. It studies a camera-free inference alternative for hand interaction: a head-mounted millimeter-wave radar and an IMU estimate hand pose sequences, which then support gesture recognition. The system handles both <strong>one-hand and two-hand gestures</strong> from a wearer-relative viewpoint.</p>
+<p>The evaluation covers <strong>controlled, quasi-stationary sitting, lying, and standing conditions</strong>, with natural head movement. It does not establish tracking performance while walking or turning. A camera is used during data collection to generate MediaPipe-derived pose pseudo labels, but is not an input at inference time.</p>
 <figure class="markdown-figure">
-  <img src="./assets/mmegohand-overview.png" alt="mmEgoHand overview with head-mounted radar and IMU, hand pose estimation, and application examples">
-  <figcaption>Figure 1. mmEgoHand estimates hand poses from head-mounted mmWave radar and IMU signals for private, mobile, hand-centric interaction.</figcaption>
+  <a href="./assets/tmc-overview.png" target="_blank" rel="noopener"><img src="./assets/tmc-overview.png" width="768" height="384" alt="Figure 1: head-mounted radar and IMU estimate hand poses for gesture interaction" decoding="async"></a>
+  <figcaption>Figure 1. Egocentric hand perception with head-mounted radar and IMU. Source: the updated TMC manuscript, p. 1.</figcaption>
 </figure>
-<h2>Main Contributions</h2>
-<ul>
-<li>Introduces an egocentric mmWave-IMU system for 3D hand pose estimation and downstream gesture recognition.</li>
-<li>Supports both <strong>single-hand</strong> and <strong>two-hand</strong> interaction, unlike prior mmWave hand pose systems that focus on a fixed one-hand setting.</li>
-<li>Uses IMU measurements to reduce head-motion interference in head-mounted radar sensing.</li>
-<li>Designs a Transformer-based dual-decoder architecture with a Pose Decoder for spatial hand localization and a Context Decoder for temporal coherence.</li>
-<li>Releases a 26 GB dataset of VR-style gestures collected with synchronized head-mounted mmWave radar, IMU, and camera-based labels.</li>
-</ul>
-<h2>Signal Processing And System Pipeline</h2>
-<p>The radar preprocessing converts FMCW radar measurements into richer representations than sparse point clouds. The pipeline applies range FFT, Doppler FFT, and angle FFT, then combines range-Doppler and range-angle heatmaps as model input. This is important because hand reflections are sparse and small posture changes can otherwise produce unstable radar representations.</p>
-<figure class="markdown-figure">
-  <img src="./assets/mmegohand-signal-processing.png" alt="mmEgoHand mmWave radar signal processing with range FFT, Doppler FFT, and angle FFT">
-  <figcaption>Figure 2. mmWave preprocessing produces range-Doppler and range-angle heatmaps for hand perception.</figcaption>
-</figure>
-<p>mmEgoHand takes a 2-second input window and outputs a sequence of 3D hand keypoints. The mmWave input is represented as 30 temporal frames of 256 by 128 heatmaps, while the IMU stream provides synchronized acceleration and angular velocity measurements. The output is a variable-hand-count sequence, allowing 0, 1, or 2 hands to be detected.</p>
-<figure class="markdown-figure">
-  <img src="./assets/mmegohand-system-pipeline.png" alt="mmEgoHand system pipeline from head-mounted sensors to 3D hand keypoints">
-  <figcaption>Figure 3. The camera is used only for label generation during training; inference relies on mmWave radar and IMU data.</figcaption>
-</figure>
-<h2>Network Design</h2>
-<p>The deep network has four main components:</p>
-<ul>
-<li><strong>mmWave Radar Encoder</strong> for radar heatmap embeddings.</li>
-<li><strong>IMU Encoder</strong> for synchronized acceleration and angular-velocity embeddings.</li>
-<li><strong>Pose Decoder</strong> adapted from end-to-end multi-person pose estimation to predict hand candidates with Hungarian matching.</li>
-<li><strong>Context Decoder</strong> to model temporal relationships across frames and refine hand keypoints.</li>
-</ul>
-<p>This dual-decoder design separates two challenges: spatial joint localization within each frame and temporal stability across a gesture sequence. The final model has <strong>55.42M parameters</strong>, uses <strong>657 MB</strong> of inference GPU memory, and runs in <strong>42.03 ms</strong> for 30 frames on an RTX 3090, indicating real-time potential.</p>
-<figure class="markdown-figure">
-  <img src="./assets/mmegohand-network.png" alt="mmEgoHand network with mmWave encoder, IMU encoder, pose decoder, and context decoder">
-  <figcaption>Figure 4. mmEgoHand fuses radar and IMU features, then combines spatial pose decoding with temporal context decoding.</figcaption>
-</figure>
-<h2>Dataset</h2>
-<p>The dataset covers VR-style hand interaction gestures collected from <strong>10 volunteers</strong>. Participants performed gestures across <strong>three scenes</strong> and <strong>three postures</strong>: sitting, lying, and standing. The gesture vocabulary contains <strong>8 gestures</strong>: click, swipe left, swipe right, swipe up, swipe down, swipe to bottom-right, zoom in, and zoom out. The first six are single-hand gestures, while zoom in and zoom out use two hands.</p>
+<h2>Authors And Publication</h2>
+<p><strong>Yizhe Lv, Zhijian Wang, Tingting Zhang, Yunpeng Song, Han Ding, Jinsong Han, and Fei Wang.</strong> The authors are affiliated with <strong>Xi'an Jiaotong University</strong> and <strong>Zhejiang University</strong>. Fei Wang is the corresponding author: <a href="mailto:feynmanw@xjtu.edu.cn">feynmanw@xjtu.edu.cn</a>.</p>
+<p>This page follows the updated TMC manuscript. The <a href="https://arxiv.org/abs/2501.13805">public arXiv link</a> provides the preprint; the <a href="https://github.com/airslab2020/mmEgoHand">official code and dataset repository</a> consolidates the earlier release. An IEEE article URL and final bibliographic volume/page numbers are not specified here.</p>
+<h2>At A Glance</h2>
 <div class="markdown-table-wrap"><table class="markdown-table">
 <thead>
 <tr>
 <th>Item</th>
+<th>Reported setting or result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sensors at inference</td>
+<td>TI IWR6843 mmWave radar and a six-channel IMU</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>21 three-dimensional joints per hand; one- and two-hand interaction</td>
+</tr>
+<tr>
+<td>Gesture vocabulary</td>
+<td>Eight VR-style interaction gestures</td>
+</tr>
+<tr>
+<td>Participants</td>
+<td>10 unique people, represented by 12 executing-hand settings</td>
+</tr>
+<tr>
+<td>Recording conditions</td>
+<td>Sitting in scene 1, lying in scene 2, standing in scene 3</td>
+</tr>
+<tr>
+<td>Input</td>
+<td>A 2-second clip, resampled from 40 synchronized samples to 30 network frames</td>
+</tr>
+<tr>
+<td>Pose MPJPE</td>
+<td>72.73 mm against MediaPipe-derived pseudo labels</td>
+</tr>
+<tr>
+<td>Gesture accuracy</td>
+<td>93.46% under the main repetition-based protocol</td>
+</tr>
+<tr>
+<td>Independent-user evaluation</td>
+<td>10-fold participant-level LOSO, reported separately</td>
+</tr>
+<tr>
+<td>Model size</td>
+<td>293.11M parameters, including checkpoint-compatible legacy parameters</td>
+</tr>
+</tbody>
+</table>
+</div><h2>Radar Processing And Sensor Fusion</h2>
+<h3>From Radar Measurements To Heatmaps</h3>
+<p>The radar records at <strong>20 frames per second</strong>. A shared 256-point range FFT is followed by complex chirp-mean subtraction for static-clutter reduction. Two branches then produce <strong>range-Doppler (RD)</strong> and <strong>range-angle (RA)</strong> representations. Each has shape <code>F × 256 × 64</code>; concatenating them along the feature axis produces <code>F × 256 × 128</code>.</p>
+<p>The RD branch averages magnitudes over four receive channels using the first transmit slot. The RA branch stacks the first two transmit slots into eight channels, uses a zero-padded 64-point channel FFT, and averages magnitudes over chirps. The implementation retains all 256 range bins and applies a fixed amplitude scale to RA only. These are heatmap inputs rather than sparse radar point clouds.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-preprocessing.png" target="_blank" rel="noopener"><img src="./assets/tmc-preprocessing.png" width="768" height="387" alt="Figure 2: shared range processing, separate Doppler and angle FFT branches, and feature concatenation" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 2. Radar preprocessing in the released implementation. Source: p. 4.</figcaption>
+</figure>
+<h3>A Two-Stage Recognition Pipeline</h3>
+<p>The first stage, <strong>mmHandPose</strong>, maps synchronized radar and IMU inputs to a sequence of estimated hand poses. A downstream classifier then recognizes the gesture from those poses. The camera-based annotation branch supplies training and evaluation targets only.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-pipeline.png" target="_blank" rel="noopener"><img src="./assets/tmc-pipeline.png" width="1560" height="531" alt="Figure 3: radar and IMU encoders, pose and context decoders, and the separate camera pseudo-label branch" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 3. Sensor-to-pose pipeline. Camera-derived labels supervise training; radar and IMU are the inference inputs. Source: p. 5.</figcaption>
+</figure>
+<h2>Network Design</h2>
+<p>The radar encoder uses five 3D-CNN stages followed by <strong>six Transformer encoder blocks</strong>. The IMU encoder uses a <strong>two-layer LSTM with hidden size 512</strong>, followed by six Transformer blocks. Both streams use eight attention heads. Their encoded features are combined by a <strong>weighted sum: 0.9 radar + 0.1 IMU</strong>, rather than concatenation.</p>
+<p>The <strong>Pose Decoder</strong> contains six blocks and learns spatial pose representations. The <strong>Context Decoder</strong> contains 30 blocks and uses temporal context to refine predictions across the 30 network frames. The model uses <strong>100 hand candidates</strong>, each with 21 keypoints and hand/no-object scores, with Hungarian assignment during training and pose evaluation.</p>
+<p>For downstream classification, left and right hands occupy separate 21-joint slots. A missing hand slot is zero-padded, producing a fixed <strong>30 × 42 × 3</strong> pose tensor. The slots use executing-hand metadata in this pipeline; they are not evidence of a separately validated handedness classifier.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-network.png" target="_blank" rel="noopener"><img src="./assets/tmc-network.png" width="768" height="417" alt="Figure 4: mmWave encoder, IMU encoder, pose decoder, and context decoder architecture" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 4. Dual-decoder network architecture. Source: p. 5.</figcaption>
+</figure>
+<p>The checkpoint-compatible model contains <strong>293.11 million parameters</strong>. Its executed feed-forward blocks use a 1024-dimensional hidden layer; legacy 2048-dimensional projections are retained for checkpoint compatibility but are not used in the forward path. The parameter count therefore describes the supplied full model, not just the active layers.</p>
+<figure class="markdown-figure mmegohand-portrait">
+  <a href="./assets/tmc-implementation.png" target="_blank" rel="noopener"><img src="./assets/tmc-implementation.png" width="768" height="819" alt="Table 4: encoder and decoder depth, fusion weights, candidate count, input window, optimizer, and training settings" loading="lazy" decoding="async"></a>
+  <figcaption>Table 4. Model and training settings, including the distinction between active and registered legacy FFN dimensions. Source: p. 6.</figcaption>
+</figure>
+<h2>Dataset And Evaluation Protocol</h2>
+<p>The dataset contains <strong>eight gestures</strong>: click, swipe left, swipe right, swipe up, swipe down, swipe to bottom-right, zoom in, and zoom out. The six click/swipe gestures use one hand; zoom in and zoom out use two. The 10 volunteers contribute <strong>12 participant-hand settings</strong>, not 12 independent participants.</p>
+<p>The three recording conditions pair <strong>sitting with scene 1</strong>, <strong>lying with scene 2</strong>, and <strong>standing with scene 3</strong>. Posture and scene are therefore coupled in the experiments, rather than forming nine independently sampled combinations.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-hardware.png" target="_blank" rel="noopener"><img src="./assets/tmc-hardware.png" width="768" height="249" alt="Figure 5: head-mounted radar and IMU rig and camera annotation setup in sitting, lying, and standing conditions" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 5. Collection hardware and the three paired scene/posture conditions. Source: p. 7.</figcaption>
+</figure>
+<div class="markdown-table-wrap"><table class="markdown-table">
+<thead>
+<tr>
+<th>Dataset property</th>
 <th>Value</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Volunteers</td>
-<td>10</td>
+<td>Initial recordings</td>
+<td>5,760 clips: 3 conditions × 12 hand settings × 8 gestures × 20 repetitions</td>
 </tr>
 <tr>
-<td>Scenes / postures</td>
-<td>3 scenes, sitting / lying / standing</td>
+<td>Valid instances after filtering</td>
+<td>5,176</td>
 </tr>
 <tr>
-<td>Gesture types</td>
-<td>8</td>
+<td>Training / test clips</td>
+<td>4,152 / 1,024</td>
 </tr>
 <tr>
-<td>Hand-executing settings</td>
-<td>12</td>
+<td>Test repetitions</td>
+<td>5th, 10th, 15th, and 20th within each condition</td>
 </tr>
 <tr>
-<td>Raw gesture samples</td>
-<td>5,760</td>
+<td>Training repetitions</td>
+<td>The remaining 16 repetitions</td>
 </tr>
 <tr>
-<td>Valid gesture instances after filtering</td>
-<td>5,206</td>
+<td>Raw radar / IMU / video rates</td>
+<td>20 Hz / 20 Hz / 20 FPS</td>
 </tr>
 <tr>
-<td>Dataset size</td>
-<td>26 GB</td>
+<td>Network sequence length</td>
+<td>30 frames per 2-second sample</td>
 </tr>
 <tr>
-<td>Sensors</td>
-<td>TI IWR6843 mmWave radar, IMU, RGB camera for labels</td>
-</tr>
-<tr>
-<td>Released code/data</td>
-<td><a href="https://github.com/WhisperYi/mmVR">https://github.com/WhisperYi/mmVR</a></td>
+<td>Released dataset size</td>
+<td>Approximately 26 GB</td>
 </tr>
 </tbody>
 </table>
-</div><figure class="markdown-figure">
-  <img src="./assets/mmegohand-hardware-setup.jpg" alt="mmEgoHand head-mounted radar and IMU hardware setup">
-  <figcaption>Figure 5. The collection rig mounts mmWave radar and IMU near the head, while a camera records labels during data collection.</figcaption>
+</div><p>The deterministic split keeps complete repetitions disjoint and distributes test trials through the acquisition sequence. However, the same people and conditions occur in both partitions, and nearby repetitions may remain correlated. <strong>The main accuracy is not a cross-person or cross-session result.</strong></p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-dataset-split.png" target="_blank" rel="noopener"><img src="./assets/tmc-dataset-split.png" width="768" height="279" alt="Table 6: 1384 training samples per condition and test counts of 364, 372, and 288, totaling 5176 valid clips" loading="lazy" decoding="async"></a>
+  <figcaption>Table 6. Valid sample counts under the repetition-based split. Source: p. 8.</figcaption>
 </figure>
-<h2>Pose Estimation Results</h2>
+<h2>What The Pose Labels Measure</h2>
+<p>MediaPipe Hand Landmark SDK <strong>0.10.1</strong> supplies 21 three-dimensional world-landmark coordinates per hand. The model learns their camera-view output convention directly from paired radar and IMU recordings. The study does not perform camera-to-radar extrinsic calibration or a rigid coordinate transformation, so predicted poses should <strong>not</strong> be interpreted as calibrated radar-centered reconstructions.</p>
+<p>The reported <strong>MPJPE is an unnormalized 3D Euclidean error in millimeters against MediaPipe-derived pseudo labels</strong>. It is not error against independent motion-capture ground truth and is not normalized by palm width or hand length.</p>
+<p>The manuscript separately checks <strong>720 manually annotated frames</strong> from selected single-hand swipe sequences. Per-joint 2D errors are normalized by hand height in pixels: their means range from <strong>0.097 to 0.163</strong>, averaging <strong>0.122</strong>. This assesses image-plane label agreement only, not absolute 3D accuracy or two-hand annotation reliability.</p>
+<figure class="markdown-figure mmegohand-portrait">
+  <a href="./assets/tmc-label-error.png" target="_blank" rel="noopener"><img src="./assets/tmc-label-error.png" width="768" height="741" alt="Table 7: hand-height-normalized 2D annotation discrepancies, separate from model MPJPE" loading="lazy" decoding="async"></a>
+  <figcaption>Table 7. Selected-sample 2D pseudo-label quality analysis. These dimensionless values are not model MPJPE. Source: p. 8.</figcaption>
+</figure>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-annotation-check.png" target="_blank" rel="noopener"><img src="./assets/tmc-annotation-check.png" width="768" height="477" alt="Figure 6: manual 2D joint annotations in blue compared with MediaPipe landmarks in red" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 6. Manual versus MediaPipe image-plane annotations on selected one-hand examples. Source: p. 8.</figcaption>
+</figure>
+<h2>Pose Estimation And Gesture Recognition Results</h2>
+<h3>Pose Estimation</h3>
 <div class="markdown-table-wrap"><table class="markdown-table">
 <thead>
 <tr>
 <th>Method</th>
-<th style="text-align:right">MPJPE</th>
+<th style="text-align:right">MPJPE against pseudo labels</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>mmEgoHand (mmWave + IMU)</td>
+<td>mmEgoHand, radar + IMU</td>
 <td style="text-align:right">72.73 mm</td>
 </tr>
 <tr>
-<td>mmEgoHand (mmWave only)</td>
+<td>mmEgoHand, radar only</td>
 <td style="text-align:right">96.42 mm</td>
 </tr>
 <tr>
-<td>mmEgoHand without Context Decoder</td>
+<td>Radar + IMU, without Context Decoder</td>
 <td style="text-align:right">109.02 mm</td>
 </tr>
 <tr>
-<td>mm4Arm reimplementation, single-hand setting</td>
+<td>Reimplemented mm4Arm, single-hand setting</td>
 <td style="text-align:right">165.19 mm</td>
 </tr>
 </tbody>
 </table>
-</div><p>The IMU fusion improves MPJPE by about <strong>24.6%</strong> compared with mmWave-only input, confirming that head-motion compensation matters in egocentric radar sensing. The Context Decoder also substantially improves pose estimation by modeling temporal relationships across frames.</p>
-<figure class="markdown-figure">
-  <img src="./assets/mmegohand-pose-examples.png" alt="mmEgoHand pose estimation examples for click, swipe downward, zoom in, and swipe leftward">
-  <figcaption>Figure 6. Example predictions show mmEgoHand estimating one-hand and two-hand keypoints across different gestures.</figcaption>
-</figure>
-<h2>Gesture Recognition Results</h2>
-<p>The paper uses mmEgoHand pose outputs as intermediate representations for downstream gesture recognition. This two-stage approach clearly outperforms one-stage models trained directly on raw mmWave and IMU data.</p>
+</div><p>IMU fusion reduces MPJPE by approximately <strong>24.6%</strong> relative to radar only in the measured quasi-stationary conditions. The Context Decoder ablation supports temporal context within the clip. The mm4Arm comparison uses a separately reimplemented, single-hand-only baseline, rather than an identical one-/two-hand task configuration.</p>
+<h3>Pose-Mediated Gesture Recognition</h3>
+<p>The updated manuscript's <strong>Table 8</strong> reports the following results. Its best pose-mediated classifier, ResNet-50, achieves <strong>93.46% overall accuracy</strong> and <strong>93.19% macro F1</strong>. Macro recall is <strong>93.20%</strong>; it is distinct from overall accuracy.</p>
 <div class="markdown-table-wrap"><table class="markdown-table">
 <thead>
 <tr>
-<th>Recognition model</th>
-<th style="text-align:right">Accuracy</th>
-<th style="text-align:right">Precision</th>
-<th style="text-align:right">Recall</th>
-<th style="text-align:right">F1</th>
+<th>Recognition pipeline</th>
+<th style="text-align:right">Accuracy (%)</th>
+<th style="text-align:right">Precision (%)</th>
+<th style="text-align:right">Recall (%)</th>
+<th style="text-align:right">F1 (%)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>mmEgoHand + ResNet50</td>
-<td style="text-align:right">90.80</td>
+<td>Pose + ResNet-50</td>
+<td style="text-align:right">93.46</td>
 <td style="text-align:right">93.34</td>
 <td style="text-align:right">93.20</td>
 <td style="text-align:right">93.19</td>
 </tr>
 <tr>
-<td>mmEgoHand + LSTM</td>
-<td style="text-align:right">89.26</td>
+<td>Pose + LSTM</td>
+<td style="text-align:right">91.88</td>
 <td style="text-align:right">91.56</td>
 <td style="text-align:right">91.48</td>
 <td style="text-align:right">91.46</td>
 </tr>
 <tr>
-<td>mmEgoHand + GCN</td>
-<td style="text-align:right">85.36</td>
+<td>Pose + GCN</td>
+<td style="text-align:right">87.86</td>
 <td style="text-align:right">87.16</td>
 <td style="text-align:right">87.12</td>
 <td style="text-align:right">87.09</td>
 </tr>
 <tr>
-<td>mSeeNet</td>
-<td style="text-align:right">84.60</td>
+<td>Pose + ViT</td>
+<td style="text-align:right">80.23</td>
+<td style="text-align:right">81.39</td>
+<td style="text-align:right">80.19</td>
+<td style="text-align:right">79.28</td>
+</tr>
+<tr>
+<td>One-stage mSeeNet</td>
+<td style="text-align:right">87.08</td>
 <td style="text-align:right">86.73</td>
 <td style="text-align:right">86.59</td>
 <td style="text-align:right">86.60</td>
 </tr>
 <tr>
-<td>mGesNet</td>
-<td style="text-align:right">81.34</td>
+<td>One-stage mGesNet</td>
+<td style="text-align:right">83.72</td>
 <td style="text-align:right">81.98</td>
 <td style="text-align:right">81.56</td>
 <td style="text-align:right">81.64</td>
 </tr>
 <tr>
-<td>mmGesture</td>
-<td style="text-align:right">68.66</td>
+<td>One-stage mmGesture</td>
+<td style="text-align:right">70.67</td>
 <td style="text-align:right">70.01</td>
 <td style="text-align:right">68.83</td>
 <td style="text-align:right">68.81</td>
 </tr>
+<tr>
+<td>One-stage LSTM</td>
+<td style="text-align:right">69.98</td>
+<td style="text-align:right">70.58</td>
+<td style="text-align:right">68.35</td>
+<td style="text-align:right">67.80</td>
+</tr>
+<tr>
+<td>One-stage ResNet-50</td>
+<td style="text-align:right">61.85</td>
+<td style="text-align:right">61.79</td>
+<td style="text-align:right">61.19</td>
+<td style="text-align:right">60.64</td>
+</tr>
+<tr>
+<td>One-stage ViT</td>
+<td style="text-align:right">61.41</td>
+<td style="text-align:right">67.12</td>
+<td style="text-align:right">59.77</td>
+<td style="text-align:right">60.75</td>
+</tr>
 </tbody>
 </table>
-</div><p>Single-hand gestures generally exceed 90% accuracy, while the two-hand zoom in / zoom out gestures are harder and are sometimes confused with each other. The paper attributes this partly to intra-class variability during data collection.</p>
-<figure class="markdown-figure">
-  <img src="./assets/mmegohand-confusion-matrix.png" alt="mmEgoHand gesture recognition confusion matrix">
-  <figcaption>Figure 7. Gesture recognition confusion matrix for eight VR-style interaction gestures.</figcaption>
+</div><figure class="markdown-figure">
+  <a href="./assets/tmc-main-results.png" target="_blank" rel="noopener"><img src="./assets/tmc-main-results.png" width="1560" height="624" alt="Table 8: pose ablations and updated one-stage versus two-stage gesture recognition results" loading="lazy" decoding="async"></a>
+  <figcaption>Table 8. Main comparisons under the repetition-based protocol. Pose errors and classification metrics describe different tasks. Source: p. 9.</figcaption>
 </figure>
-<h2>Generalization Findings</h2>
-<p>The paper also evaluates few-shot generalization under cross-person, cross-posture, cross-scene, and cross-hand settings. Zero-shot performance drops in these harder splits, but one-shot or two-shot fine-tuning gives large gains. For example, in the No.1-8 to No.9-12 cross-person split, accuracy improves from <strong>63.11%</strong> zero-shot to <strong>83.97%</strong> with two-shot fine-tuning. In cross-hand evaluation, two-shot fine-tuning raises accuracy to <strong>73.53%</strong> for right-to-left and <strong>77.18%</strong> for left-to-right transfer.</p>
-<p>This suggests a practical deployment path: a short pre-use calibration session can help adapt mmEgoHand to new users, postures, scenes, and hand preferences.</p>
+<figure class="markdown-figure mmegohand-portrait">
+  <a href="./assets/tmc-pose-examples.png" target="_blank" rel="noopener"><img src="./assets/tmc-pose-examples.png" width="852" height="1479" alt="Figure 7: RGB reference frames, MediaPipe pseudo labels, and estimated poses for click, swipe down, zoom in, and swipe left" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 7. One- and two-hand pose examples. Red and blue markers distinguish displayed hand slots; they are not outputs from a separate handedness classifier. Source: p. 11.</figcaption>
+</figure>
+<p>Most one-hand gestures are recognized well, while two-hand zoom gestures remain more difficult. The reported class recalls are <strong>79.51% for zoom in</strong> and <strong>88.89% for zoom out</strong>, with confusion between the two directions.</p>
+<figure class="markdown-figure mmegohand-portrait">
+  <a href="./assets/tmc-confusion.png" target="_blank" rel="noopener"><img src="./assets/tmc-confusion.png" width="771" height="777" alt="Figure 8: eight-class gesture confusion matrix with counts and percentages" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 8. Gesture recognition confusion matrix. Source: p. 12.</figcaption>
+</figure>
+<h2>Hand Counting: A Separate Auxiliary Evaluation</h2>
+<p>The hand-counting experiment <strong>retrains the pose network with hand-count supervision</strong>. It uses the two highest-scoring candidates and a threshold of <strong>0.05</strong>, selected on a held-out calibration set. The resulting predictions do not use reference keypoints, reference hand counts, or gesture labels.</p>
+<p>Across <strong>30,720 frames from 1,024 test clips</strong>, the auxiliary model obtains <strong>91.10% overall accuracy</strong> and <strong>86.63% balanced accuracy</strong>. The main error is predicting one hand when two are present, affecting <strong>21.83%</strong> of the two-hand frames. There are no zero-hand reference examples, so this does not validate no-hand detection. These results should not be conflated with the original pose model's Hungarian-matched evaluation.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-hand-count.png" target="_blank" rel="noopener"><img src="./assets/tmc-hand-count.png" width="768" height="273" alt="Table 10: auxiliary hand-count confusion matrix, including 95.10 percent one-hand recall and 78.17 percent two-hand recall" loading="lazy" decoding="async"></a>
+  <figcaption>Table 10. Auxiliary one-/two-hand counting results from the retrained model. Source: p. 10.</figcaption>
+</figure>
+<h2>Cross-Person And Few-Shot Evaluation</h2>
+<h3>Two Different Cross-Person Protocols</h3>
+<p><strong>Protocol 1</strong> trains on settings No. 1-8 and tests on No. 9-12 from the participant-hand table. Gesture accuracy increases from <strong>63.11% zero-shot</strong> to <strong>73.99% one-shot</strong> and <strong>83.97% two-shot</strong> after classification-head fine-tuning.</p>
+<p><strong>Protocol 2</strong> is a <strong>10-fold leave-one-subject-out evaluation over the 10 unique participants</strong>. All recordings from the same person, including left- and right-hand settings, stay in the same fold. Mean accuracies are <strong>64.99%, 72.38%, and 76.99%</strong> for zero-, one-, and two-shot settings, respectively. These are averages over participants, not the main repetition-split accuracy.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-loso-plot.png" target="_blank" rel="noopener"><img src="./assets/tmc-loso-plot.png" width="768" height="495" alt="Figure 9: per-participant zero-shot, one-shot, and two-shot gesture recognition under ten-fold LOSO" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 9. Participant-level LOSO accuracy. Few-shot gains vary across people. Source: p. 12.</figcaption>
+</figure>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-loso-results.png" target="_blank" rel="noopener"><img src="./assets/tmc-loso-results.png" width="1560" height="630" alt="Table 13: all ten held-out participants with zero-, one-, and two-shot accuracy, precision, recall, and F1" loading="lazy" decoding="async"></a>
+  <figcaption>Table 13. Detailed LOSO results and participant-level means and standard deviations. Source: p. 13.</figcaption>
+</figure>
+<h3>Cross-Posture/Scene And Cross-Hand Transfer</h3>
+<p>Holding out each scene/posture condition yields zero-shot accuracies of <strong>54.35%, 51.42%, and 51.41%</strong>. Two-shot calibration raises them to <strong>74.97%, 76.97%, and 74.51%</strong>. Because posture and scene change together, this experiment does not isolate their individual effects.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-cross-posture.png" target="_blank" rel="noopener"><img src="./assets/tmc-cross-posture.png" width="768" height="570" alt="Table 14: same-condition results and held-out posture/scene transfer before and after few-shot calibration" loading="lazy" decoding="async"></a>
+  <figcaption>Table 14. Paired scene/posture transfer experiments. Source: p. 13.</figcaption>
+</figure>
+<p>Right-to-left hand transfer improves from <strong>28.25% to 73.53%</strong> with two-shot fine-tuning; left-to-right transfer improves from <strong>24.95% to 77.18%</strong>. These splits also introduce user differences, so they are not pure handedness-only tests. The findings motivate examples from both hands and pre-use calibration, rather than calibration-free deployment.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-cross-hand.png" target="_blank" rel="noopener"><img src="./assets/tmc-cross-hand.png" width="768" height="435" alt="Table 15: left-to-right and right-to-left hand transfer with zero-, one-, and two-shot adaptation" loading="lazy" decoding="async"></a>
+  <figcaption>Table 15. Cross-hand results, including the additional cross-person difficulty of these splits. Source: p. 13.</figcaption>
+</figure>
+<h2>CPU And Jetson Profiling</h2>
+<p>The updated manuscript profiles the <strong>pose network</strong> on an Intel Core Ultra 9 275HX CPU and Jetson AGX Xavier. Every sample represents a <strong>2-second gesture clip</strong>, and timing uses batch size 1.</p>
+<div class="markdown-table-wrap"><table class="markdown-table">
+<thead>
+<tr>
+<th>Platform / mode</th>
+<th style="text-align:right">Pose-network latency per clip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU, energy-saving</td>
+<td style="text-align:right">157.90 ± 0.97 ms</td>
+</tr>
+<tr>
+<td>CPU, balanced</td>
+<td style="text-align:right">118.67 ± 1.66 ms</td>
+</tr>
+<tr>
+<td>CPU, performance</td>
+<td style="text-align:right">94.46 ± 1.31 ms</td>
+</tr>
+<tr>
+<td>CPU, turbo</td>
+<td style="text-align:right">90.24 ± 2.12 ms</td>
+</tr>
+<tr>
+<td>Jetson AGX Xavier, MODE 10W</td>
+<td style="text-align:right">299.87 ± 1.58 ms</td>
+</tr>
+<tr>
+<td>Jetson AGX Xavier, MODE 15W DESKTOP</td>
+<td style="text-align:right">147.29 ± 0.02 ms</td>
+</tr>
+<tr>
+<td>Jetson AGX Xavier, MAXN</td>
+<td style="text-align:right">112.17 ± 1.38 ms</td>
+</tr>
+</tbody>
+</table>
+</div><p>The full model has <strong>293.11M parameters</strong> and approximately <strong>1118 MB of FP32 weights</strong>. Reported operation counts are <strong>33.09G FLOPs on CPU</strong> and <strong>34.12G on Jetson</strong>, with the small difference attributed to implementation/profiler accounting. The Jetson table averages 100 repeated test-set runs; this is not a 100-seed training study.</p>
+<p>These inference times are shorter than the 2-second input duration, but <strong>exclude radar preprocessing, data transfer, and downstream gesture classification/output</strong>. They therefore do not establish the complete interactive latency of a head-mounted system. Likewise, power-mode names are settings, not measurements of total device power.</p>
+<figure class="markdown-figure">
+  <a href="./assets/tmc-edge-overhead.png" target="_blank" rel="noopener"><img src="./assets/tmc-edge-overhead.png" width="1560" height="369" alt="Table 9: CPU and Jetson model size, operation counts, latency, throughput, memory, power, and profiling notes" loading="lazy" decoding="async"></a>
+  <figcaption>Table 9. Network-level computational overhead. CPU and GPU/SOC power figures have different measurement scopes and should not be treated as directly interchangeable whole-device power. Source: p. 10.</figcaption>
+</figure>
+<h2>Scope And Limitations</h2>
+<ul>
+<li><strong>Motion:</strong> the current evidence covers quasi-stationary interaction, not sustained walking, turning, or large-amplitude body motion. The acquisition prototype remains tethered to a stationary computer.</li>
+<li><strong>Pose supervision:</strong> all 3D errors are relative to camera-derived pseudo labels. The separate 2D study cannot establish independent 3D ground-truth accuracy.</li>
+<li><strong>Evaluation:</strong> interleaved repetitions may retain session correlation; independent-session and alternative chronological partitions are not evaluated.</li>
+<li><strong>Generalization:</strong> cross-user, cross-scene/posture, and cross-hand results reveal substantial domain gaps, with short calibration improving performance.</li>
+<li><strong>Hardware and privacy:</strong> the current rig is bulky, and miniaturizing the radar can trade off angular resolution and signal quality. Avoiding camera input does not eliminate all privacy risks of radar sensing.</li>
+</ul>
 <h2>Resources</h2>
 <ul>
-<li>Code and dataset: <a href="https://github.com/WhisperYi/mmVR">https://github.com/WhisperYi/mmVR</a></li>
-<li>Paper: <a href="https://arxiv.org/abs/2501.13805">https://arxiv.org/abs/2501.13805</a></li>
-<li>Dataset note from the paper: released dataset size is about 26 GB.</li>
+<li><a href="https://github.com/airslab2020/mmEgoHand">Official code and dataset repository</a></li>
+<li><a href="https://arxiv.org/abs/2501.13805">arXiv preprint, earlier public version</a></li>
+<li><strong>Publication status:</strong> accepted to IEEE Transactions on Mobile Computing, 2026.</li>
 </ul>
 <h2>Citation</h2>
-<pre><code class="language-bibtex">@article{lv2025mmegohand,
+<pre><code class="language-bibtex">@article{lv2026mmegohand,
   title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},
-  author = {Lv, Yizhe and Zhang, Tingting and Wang, Zhijian and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},
-  journal = {arXiv preprint arXiv:2501.13805},
-  year = {2025}
+  author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},
+  journal = {IEEE Transactions on Mobile Computing},
+  year = {2026},
+  note = {Accepted}
 }
 </code></pre>
 

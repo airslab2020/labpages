@@ -100,6 +100,13 @@
     news: [
       {
         date: "Dec 2026",
+        title: "mmEgoHand accepted to IEEE TMC",
+        summary:
+          "mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU has been accepted to IEEE Transactions on Mobile Computing (TMC). The system combines head-mounted radar and IMU signals for one- and two-hand pose estimation and pose-mediated gesture recognition.",
+        slug: "mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu"
+      },
+      {
+        date: "Dec 2026",
         title: "One paper accepted to TMLR: Diversity through Bounded Agreement",
         summary:
           "Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning has been accepted to Transactions on Machine Learning Research (TMLR). DAGR combines modality-wise diversity with bounded cross-modal agreement, with evaluation on seven multimodal benchmarks and no additional inference-time computation.",
@@ -1726,13 +1733,13 @@
       {
         slug: "mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu",
         title: "mmEgoHand Dataset",
-        venue: "arXiv, 2025",
-        year: "2025",
+        venue: "IEEE TMC, accepted 2026",
+        year: "2026",
         cover:
-          "./papers/mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu/assets/cover.svg",
-        coverAlt: "Cover image for the mmEgoHand dataset",
+          "./papers/mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu/assets/tmc-overview.png",
+        coverAlt: "Head-mounted radar and IMU for one- and two-hand gesture interaction",
         summary:
-          "mmEgoHand is an egocentric radar-IMU dataset for hand pose estimation and gesture recognition from a head-mounted sensing rig. It explores wearable millimeter-wave perception for natural hand-centric interaction.",
+          "mmEgoHand provides synchronized head-mounted radar and IMU data from 10 volunteers performing eight gestures in controlled sitting, lying, and standing conditions, with MediaPipe-derived pose pseudo labels and fixed repetition-based splits.",
         sensors: ["Head-mounted mmWave Radar", "IMU", "Egocentric Interaction", "Hand Pose"],
         highlights: [
           "Combines head-mounted millimeter-wave radar with inertial sensing in a unified capture setup.",
@@ -1740,7 +1747,7 @@
           "A useful benchmark for wearable AR, assistive interaction, and privacy-preserving hand tracking."
         ],
         links: [
-          { label: "GitHub", href: "https://github.com/WhisperYi/mmVR" },
+          { label: "GitHub", href: "https://github.com/airslab2020/mmEgoHand" },
           { label: "arXiv", href: "https://arxiv.org/abs/2501.13805" }
         ]
       }
@@ -2819,6 +2826,20 @@
   };
 
   SiteContent.publicationManualNotes = {
+    "mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu": {
+      institution: "Xi'an Jiaotong University; Zhejiang University",
+      summary:
+        "Accepted to IEEE TMC, mmEgoHand combines head-mounted mmWave radar and IMU signals for one- and two-hand pose estimation and pose-mediated gesture recognition in controlled, quasi-stationary conditions. The updated manuscript reports 93.46% gesture accuracy, participant-level LOSO evaluation, and CPU/Jetson profiling.",
+      bullets: [
+        "Fuses synchronized radar and IMU features with spatial pose and temporal context decoders.",
+        "Reports 72.73 mm MPJPE against MediaPipe-derived pseudo labels and 93.46% gesture recognition accuracy under the repetition-based protocol.",
+        "Separately evaluates hand counting, few-shot cross-user adaptation, and pose-network overhead on CPU and Jetson."
+      ],
+      codeUrl: "https://github.com/airslab2020/mmEgoHand",
+      paperUrl: "https://arxiv.org/abs/2501.13805",
+      citation:
+        "@article{lv2026mmegohand,\n  title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},\n  author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},\n  journal = {IEEE Transactions on Mobile Computing},\n  year = {2026},\n  note = {Accepted}\n}"
+    },
     "when-gradient-optimization-is-not-enough-dispersive-and-anchoring-geometric-regularizer-for-multimodal-learning": {
       institution: "University of Neuchâtel; University of Bern; Nanyang Technological University; Xi'an Jiaotong University",
       summary:
