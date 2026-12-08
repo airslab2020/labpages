@@ -153,10 +153,17 @@
       },
       {
         date: "Sep 2026",
-        title: "Two papers accepted to ACM IMWUT September Issue",
-        text: "Two papers accepted to ACM IMWUT (CCF A), September Issue; three oral presentations at UbiComp 2027",
+        title: "One2Three accepted to ACM IMWUT (CCF A), September Issue",
         summary:
-          "Two AIRS Lab papers have been accepted to the ACM IMWUT (CCF A) September Issue, and three papers from the group will be orally presented at UbiComp 2027."
+          "One2Three: 1D Scanning Unlocks High-Fidelity 3D Object Reconstruction has been accepted to the ACM IMWUT (CCF A), September 2026 Issue.",
+        slug: "one2three-1d-scanning-unlocks-high-fidelity-3d-object-reconstruction"
+      },
+      {
+        date: "Sep 2026",
+        title: "Beyond Radial Limits accepted to ACM IMWUT (CCF A), September Issue",
+        summary:
+          "Beyond Radial Limits: Recovering Direction-Invariant Walking Dynamics for Robust mmWave Radar Person Re-Identification has been accepted to the ACM IMWUT (CCF A), September 2026 Issue.",
+        slug: "beyond-radial-limits-recovering-direction-invariant-walking-dynamics-for-robust-mmwave-radar-person-re-identification"
       },
       {
         date: "Jun 2026",
