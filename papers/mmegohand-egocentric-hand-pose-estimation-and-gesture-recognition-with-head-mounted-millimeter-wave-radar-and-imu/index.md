@@ -18,6 +18,11 @@ paper: https://arxiv.org/abs/2501.13805
 
 The evaluation covers **controlled, quasi-stationary sitting, lying, and standing conditions**, with natural head movement. It does not establish tracking performance while walking or turning. A camera is used during data collection to generate MediaPipe-derived pose pseudo labels, but is not an input at inference time.
 
+<figure class="markdown-figure" id="sensing-setup-comparison">
+  <a href="./assets/tmc-sensing-setup-comparison.png" target="_blank" rel="noopener"><img src="./assets/tmc-sensing-setup-comparison.png" width="3600" height="2775" alt="Comparison of frontal and egocentric radar sensing for body and hand pose estimation, highlighting mmEgoHand's head-mounted radar and IMU for one- and two-hand interaction" loading="lazy" decoding="async"></a>
+  <figcaption>Sensing setup comparison based on Table 1: mmEgoHand combines an egocentric viewpoint with fine-grained one- and two-hand pose estimation.</figcaption>
+</figure>
+
 <figure class="markdown-figure">
   <a href="./assets/tmc-overview.png" target="_blank" rel="noopener"><img src="./assets/tmc-overview.png" width="768" height="384" alt="Figure 1: head-mounted radar and IMU estimate hand poses for gesture interaction" decoding="async"></a>
   <figcaption>Figure 1. Egocentric hand perception with head-mounted radar and IMU. Source: the updated TMC manuscript, p. 1.</figcaption>
@@ -269,7 +274,6 @@ These inference times are shorter than the 2-second input duration, but **exclud
   title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},
   author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},
   journal = {IEEE Transactions on Mobile Computing},
-  year = {2026},
-  note = {Accepted}
+  year = {2026}
 }
 ```

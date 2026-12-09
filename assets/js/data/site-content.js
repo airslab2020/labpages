@@ -2845,7 +2845,7 @@
       codeUrl: "https://github.com/airslab2020/mmEgoHand",
       paperUrl: "https://arxiv.org/abs/2501.13805",
       citation:
-        "@article{lv2026mmegohand,\n  title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},\n  author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},\n  journal = {IEEE Transactions on Mobile Computing},\n  year = {2026},\n  note = {Accepted}\n}"
+        "@article{lv2026mmegohand,\n  title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},\n  author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},\n  journal = {IEEE Transactions on Mobile Computing},\n  year = {2026}\n}"
     },
     "when-gradient-optimization-is-not-enough-dispersive-and-anchoring-geometric-regularizer-for-multimodal-learning": {
       institution: "University of Neuchâtel; University of Bern; Nanyang Technological University; Xi'an Jiaotong University",
