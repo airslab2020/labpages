@@ -3,13 +3,13 @@ window.ScholarMetricsData = {
   "userId": "LKPpmXQAAAAJ",
   "name": "Fei Wang",
   "sourceUrl": "https://scholar.google.com/citations?user=LKPpmXQAAAAJ&hl=en",
-  "updatedAt": "2026-12-13T07:59:41.568660+00:00",
+  "updatedAt": "2026-12-14T08:38:05.899885+00:00",
   "provenance": "google-scholar",
   "recentLabel": "Since 2021",
   "metrics": {
     "citations": {
-      "all": 2806,
-      "recent": 2679
+      "all": 2808,
+      "recent": 2681
     },
     "hIndex": {
       "all": 22,
@@ -47,11 +47,11 @@ window.ScholarMetricsData = {
     },
     {
       "year": 2025,
-      "citations": 634
+      "citations": 633
     },
     {
       "year": 2026,
-      "citations": 840
+      "citations": 843
     }
   ]
 };
