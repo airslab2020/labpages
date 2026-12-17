@@ -9,7 +9,7 @@ coverAlt: mmEgoHand head-mounted radar and IMU sensing concept for one- and two-
 eyebrow: IEEE TMC · Accepted
 bodyClass: mmegohand-paper
 code: https://github.com/airslab2020/mmEgoHand
-paper: https://arxiv.org/abs/2501.13805
+paper: https://ieeexplore.ieee.org/document/11844121
 ---
 
 # Overview
@@ -32,7 +32,7 @@ The evaluation covers **controlled, quasi-stationary sitting, lying, and standin
 
 **Yizhe Lv, Zhijian Wang, Tingting Zhang, Yunpeng Song, Han Ding, Jinsong Han, and Fei Wang.** The authors are affiliated with **Xi'an Jiaotong University** and **Zhejiang University**. Fei Wang is the corresponding author: [feynmanw@xjtu.edu.cn](mailto:feynmanw@xjtu.edu.cn).
 
-This page follows the updated TMC manuscript. The [public arXiv link](https://arxiv.org/abs/2501.13805) provides the preprint; the [official code and dataset repository](https://github.com/airslab2020/mmEgoHand) consolidates the earlier release. An IEEE article URL and final bibliographic volume/page numbers are not specified here.
+This page follows the updated TMC manuscript. The [IEEE Xplore article](https://ieeexplore.ieee.org/document/11844121) provides the official publication, while the [public arXiv link](https://arxiv.org/abs/2501.13805) provides the preprint. The [official code and dataset repository](https://github.com/airslab2020/mmEgoHand) consolidates the earlier release.
 
 ## At A Glance
 
@@ -263,6 +263,7 @@ These inference times are shorter than the 2-second input duration, but **exclud
 
 ## Resources
 
+- [IEEE Xplore article](https://ieeexplore.ieee.org/document/11844121)
 - [Official code and dataset repository](https://github.com/airslab2020/mmEgoHand)
 - [arXiv preprint, earlier public version](https://arxiv.org/abs/2501.13805)
 - **Publication status:** accepted to IEEE Transactions on Mobile Computing, 2026.

@@ -1755,6 +1755,7 @@
         ],
         links: [
           { label: "GitHub", href: "https://github.com/airslab2020/mmEgoHand" },
+          { label: "IEEE", href: "https://ieeexplore.ieee.org/document/11844121" },
           { label: "arXiv", href: "https://arxiv.org/abs/2501.13805" }
         ]
       }
@@ -2843,7 +2844,7 @@
         "Separately evaluates hand counting, few-shot cross-user adaptation, and pose-network overhead on CPU and Jetson."
       ],
       codeUrl: "https://github.com/airslab2020/mmEgoHand",
-      paperUrl: "https://arxiv.org/abs/2501.13805",
+      paperUrl: "https://ieeexplore.ieee.org/document/11844121",
       citation:
         "@article{lv2026mmegohand,\n  title = {mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU},\n  author = {Lv, Yizhe and Wang, Zhijian and Zhang, Tingting and Song, Yunpeng and Ding, Han and Han, Jinsong and Wang, Fei},\n  journal = {IEEE Transactions on Mobile Computing},\n  year = {2026}\n}"
     },
