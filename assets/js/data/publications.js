@@ -1,6 +1,7 @@
 (function () {
   const SiteContent = (window.SiteContent = window.SiteContent || {});
   const rows = `
+vp-vae-rethinking-vector-quantization-via-adaptive-vector-perturbation	VP-VAE: Rethinking Vector Quantization via Adaptive Vector Perturbation	Linwei Zhai, Mingzhi Lin, Han Ding, Cui Zhao, Fei Wang, Ge Wang, Zhi Wang, Wei Xi	ICLR 2027	2027
 mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu	mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU	Yizhe Lv, Zhijian Wang, Tingting Zhang, Yunpeng Song, Han Ding, Jinsong Han, Fei Wang#	IEEE Transactions on Mobile Computing (TMC), accepted 2026	2026
 when-gradient-optimization-is-not-enough-dispersive-and-anchoring-geometric-regularizer-for-multimodal-learning	Diversity through Bounded Agreement: A Controlled Geometric Regularizer in Multimodal Learning	Zixuan Xia*, Hao Wang*, Pengcheng Weng*, Yanyu Qian, Yangxin Xu, William Dan, Fei Wang#	Transactions on Machine Learning Research (TMLR), December 2026	2026
 lagattention-modeling-temporal-asynchrony-in-multivariate-time-series-forecasting	LagAttention: Modeling Temporal Asynchrony in Multivariate Time Series Forecasting	Ruiwen Xu, Ge Wang#, Junhua Jiang, Jiahao Xu, Ruihan Liu, He Yang, Fei Wang, Wei Xi	IEEE Transactions on Industrial Informatics, 2026	2026
@@ -65,6 +66,7 @@ csi-net-unified-human-body-characterization-and-pose-recognition	Csi-net: Unifie
 `;
 
   const publicationThemes = {
+    "vp-vae-rethinking-vector-quantization-via-adaptive-vector-perturbation": "Discrete Representation Learning",
     "lagattention-modeling-temporal-asynchrony-in-multivariate-time-series-forecasting": "Industrial Time Series Forecasting",
     "one2three-1d-scanning-unlocks-high-fidelity-3d-object-reconstruction": "RF 3D Object Reconstruction",
     "beyond-radial-limits-recovering-direction-invariant-walking-dynamics-for-robust-mmwave-radar-person-re-identification": "mmWave Person Re-Identification",

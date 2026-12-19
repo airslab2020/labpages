@@ -100,6 +100,13 @@
     news: [
       {
         date: "Dec 2026",
+        title: "VP-VAE accepted to ICLR 2027",
+        summary:
+          "VP-VAE: Rethinking Vector Quantization via Adaptive Vector Perturbation has been accepted to ICLR 2027. The paper introduces perturbation-first training for discrete image and audio representations, with an adaptive MH-based implementation and a lightweight finite scalar perturbation (FSP) variant.",
+        slug: "vp-vae-rethinking-vector-quantization-via-adaptive-vector-perturbation"
+      },
+      {
+        date: "Dec 2026",
         title: "mmEgoHand accepted to IEEE TMC",
         summary:
           "mmEgoHand: Egocentric Hand Pose Estimation and Gesture Recognition with Head-mounted Millimeter-wave Radar and IMU has been accepted to IEEE Transactions on Mobile Computing (TMC). The system combines head-mounted radar and IMU signals for one- and two-hand pose estimation and pose-mediated gesture recognition.",
@@ -2834,6 +2841,20 @@
   };
 
   SiteContent.publicationManualNotes = {
+    "vp-vae-rethinking-vector-quantization-via-adaptive-vector-perturbation": {
+      institution: "Xi'an Jiaotong University",
+      summary:
+        "Accepted to ICLR 2027, VP-VAE decouples continuous representation learning from discretization through perturbation-first training. A general Metropolis-Hastings implementation and lightweight Finite Scalar Perturbation (FSP) variant are evaluated on image and audio tokenization, cross-dataset generalization, and downstream image generation.",
+      bullets: [
+        "Trains with scale-aligned, distribution-consistent latent perturbations instead of an explicitly optimized codebook.",
+        "Instantiates the principle through adaptive MH sampling and a lightweight scalar variant with centroid decoding.",
+        "Evaluates COCO and LibriSpeech reconstruction, ImageNet and Common Voice transfer, and autoregressive image generation."
+      ],
+      codeUrl: "https://github.com/zhai-lw/VP-VAE",
+      paperUrl: "https://openreview.net/pdf?id=QoOG74NKO9",
+      citation:
+        "@inproceedings{zhai2027vpvae,\n  title = {{VP-VAE}: Rethinking Vector Quantization via Adaptive Vector Perturbation},\n  author = {Zhai, Linwei and Lin, Mingzhi and Ding, Han and Zhao, Cui and Wang, Fei and Wang, Ge and Wang, Zhi and Xi, Wei},\n  booktitle = {International Conference on Learning Representations},\n  year = {2027},\n  url = {https://openreview.net/forum?id=QoOG74NKO9}\n}"
+    },
     "mmegohand-egocentric-hand-pose-estimation-and-gesture-recognition-with-head-mounted-millimeter-wave-radar-and-imu": {
       institution: "Xi'an Jiaotong University; Zhejiang University",
       summary:

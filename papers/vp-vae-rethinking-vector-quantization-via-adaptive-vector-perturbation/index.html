@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VP-VAE: Rethinking Vector Quantization via Adaptive Vector Perturbation - XJTU AIRS Lab</title>
+  <meta name="description" content="Accepted to ICLR 2027, VP-VAE replaces training-time quantization with latent perturbations that prepare the decoder for later discretization. Its adaptive MH-based implementation and lightweight FSP variant improve image and audio reconstruction, with evaluation on cross-dataset generalization and downstream image generation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/paper-page.css">
+</head>
+<body class="vpvae-paper">
+  <header class="paper-header">
+    <div class="paper-shell paper-nav-shell">
+      <a class="paper-brand" href="../../index.html">
+        <span class="paper-brand-mark">X</span>
+        <span class="paper-brand-copy">
+          <strong>XJTU AIRS Lab</strong>
+          <small>Publication Detail</small>
+        </span>
+      </a>
+      <nav class="paper-nav" aria-label="Primary">
+        <a href="../../index.html">About</a><a href="../../fei-wang.html">Fei Wang</a><a href="../../publications.html">Publications</a><a href="../../dataset.html">Datasets</a><a href="../../teaching.html">Teaching</a><a href="../../awards.html">Awards</a><a href="../../team.html">Team</a><a href="../../gallery.html">Gallery</a><a href="../../notes.html">Notes</a>
+      </nav>
+    </div>
+  </header>
+  <main class="paper-main">
+    <section class="paper-hero">
+      <div class="paper-shell paper-hero-grid">
+        <div class="paper-hero-copy">
+          <p class="paper-eyebrow">ICLR 2027 · Accepted</p>
+          <h1>VP-VAE: Rethinking Vector Quantization via Adaptive Vector Perturbation</h1>
+          <p class="paper-subtitle">Linwei Zhai, Mingzhi Lin, Han Ding, Cui Zhao, Fei Wang, Ge Wang, Zhi Wang, Wei Xi</p>
+          <div class="paper-meta-row">
+            <span class="paper-pill">ICLR 2027</span>
+            <span class="paper-pill">2027</span>
+            <span class="paper-pill">Discrete Representation Learning</span>
+            <span class="paper-pill">Xi&#39;an Jiaotong University</span>
+          </div>
+          <p class="paper-summary">Accepted to ICLR 2027, VP-VAE replaces training-time quantization with latent perturbations that prepare the decoder for later discretization. Its adaptive MH-based implementation and lightweight FSP variant improve image and audio reconstruction, with evaluation on cross-dataset generalization and downstream image generation.</p>
+          <div class="paper-link-row">
+            <a class="paper-link-chip" href="../../publications.html">Back to publications</a>
+            <a class="paper-link-chip" href="https://github.com/zhai-lw/VP-VAE">Code</a>
+            <a class="paper-link-chip" href="https://openreview.net/pdf?id=QoOG74NKO9">Paper</a>
+          </div>
+        </div>
+        <aside class="paper-hero-side">
+          <div class="paper-panel paper-figure-card">
+            <p class="paper-eyebrow">Cover / Teaser</p>
+            <img src="./assets/paper-reconstructions.png" alt="Original images and reconstructions from VQ-VAE, SimVQ, FSQ, TokenBridge, FSP, and VP-VAE at a target capacity of 4096">
+          </div>
+          <aside class="paper-panel paper-side-note">
+            <p class="paper-eyebrow">Affiliation</p>
+            <p>Xi&#39;an Jiaotong University</p>
+          </aside>
+        </aside>
+      </div>
+    </section>
+
+    <section class="paper-section">
+      <div class="paper-shell">
+        <div class="paper-metric-grid">
+          <article class="paper-panel paper-metric-card">
+            <strong>Venue</strong>
+            <p>ICLR 2027</p>
+          </article>
+          <article class="paper-panel paper-metric-card">
+            <strong>Theme</strong>
+            <p>Discrete Representation Learning</p>
+          </article>
+          <article class="paper-panel paper-metric-card">
+            <strong>Institution</strong>
+            <p>Xi&#39;an Jiaotong University</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="paper-section">
+      <div class="paper-shell">
+        <article class="paper-panel paper-article">
+          <h1>Overview</h1>
+<p>Can an autoencoder learn useful discrete tokens without optimizing a codebook during training? <strong>VP-VAE</strong> approaches quantization from the decoder's viewpoint: replacing a latent vector with a code mainly introduces a local reconstruction error. Rather than jointly training an encoder and a moving codebook through surrogate gradients, VP-VAE trains the decoder to tolerate carefully designed latent perturbations and specifies the discrete tokenizer separately for inference.</p>
+<p>The perturbations must satisfy two requirements: <strong>scale alignment</strong> with the error expected at the target codebook capacity, and <strong>distribution consistency</strong> with the learned latent space. The paper develops two implementations: a general <strong>Metropolis-Hastings (MH)</strong> mechanism with post-training K-Means, and <strong>Finite Scalar Perturbation (FSP)</strong>, a lightweight alternative under approximately uniform, bounded latents.</p>
+<p>Accepted to <strong>ICLR 2027</strong>. Read the <a href="https://openreview.net/pdf?id=QoOG74NKO9">OpenReview paper</a> or the <a href="https://arxiv.org/abs/2602.17133">arXiv preprint</a>.</p>
+<h2>Authors And Affiliation</h2>
+<p><strong><a href="https://openreview.net/profile?id=~Linwei_Zhai1">Linwei Zhai</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Mingzhi_Lin1">Mingzhi Lin</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Han_Ding1">Han Ding</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Cui_Zhao1">Cui Zhao</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Fei_Wang17">Fei Wang</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Ge_Wang4">Ge Wang</a><sup>1</sup>, <a href="https://openreview.net/profile?id=~Zhi_Wang31">Zhi Wang</a><sup>1</sup>, and <a href="https://openreview.net/profile?id=~Wei_Xi1">Wei Xi</a><sup>1</sup></strong></p>
+<p><sup>1</sup> Xi'an Jiaotong University, China (<a href="https://www.xjtu.edu.cn/">xjtu.edu.cn</a>).</p>
+<h2>At A Glance</h2>
+<div class="markdown-table-wrap"><table class="markdown-table">
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>Training instability and codebook collapse in discrete representation learning</td>
+</tr>
+<tr>
+<td>Principle</td>
+<td>Replace training-time quantization with scale-aligned, distribution-consistent perturbations</td>
+</tr>
+<tr>
+<td>General implementation</td>
+<td>Adaptive MH perturbations; K-Means codebook after training</td>
+</tr>
+<tr>
+<td>Lightweight implementation</td>
+<td>FSP with bounded scalar perturbations and interval-centroid decoding</td>
+</tr>
+<tr>
+<td>Image experiments</td>
+<td>COCO reconstruction with a VQGAN encoder-decoder; zero-adaptation transfer to ImageNet</td>
+</tr>
+<tr>
+<td>Audio experiments</td>
+<td>LibriSpeech compression with an SQCodec encoder-decoder; zero-adaptation transfer to Common Voice</td>
+</tr>
+<tr>
+<td>Target capacities</td>
+<td>256, 1024, 4096, and 16384; scalar methods use nearby factorized codebook sizes</td>
+</tr>
+</tbody>
+</table>
+</div><h2>From Quantization To Perturbation</h2>
+<h3>General MH-Based VP-VAE</h3>
+<p>Tokens are projected into a low-dimensional latent bottleneck. A FIFO queue of recent latent vectors supports nearest-neighbor estimates of the local density and perturbation scale. The radius depends on the target capacity: a larger codebook implies smaller cells and correspondingly smaller expected quantization errors.</p>
+<p>An MH accept-reject step favors perturbations consistent with the empirical latent density, accounting for the position-dependent proposal radius. A latent normalization regularizer stabilizes the distances used by the estimator. After training, <strong>K-Means constructs the codebook</strong>; inference uses nearest-centroid lookup, with <strong>no MH sampling</strong>.</p>
+<h3>Lightweight FSP</h3>
+<p>With an approximately uniform bounded latent prior, density estimation can be replaced by a support check. FSP applies centered uniform perturbations scaled by each dimension's bin width and rejects proposals outside the valid range. At inference, it maps each scalar to its interval's <strong>centroid</strong>, rather than rounding to a boundary-inclusive grid as in FSQ.</p>
+<p>FSP requires neither nearest-neighbor density estimation nor post-training clustering. Its uniform-source justification assumes the latent prior is approximately satisfied; the activation must be paired with a matching pre-activation variance constraint.</p>
+<figure class="markdown-figure">
+  <a href="./assets/paper-mechanism.png" target="_blank" rel="noopener"><img src="./assets/paper-mechanism.png" width="1518" height="388" alt="Figure 1: training perturbation scales versus inference quantization errors, distribution consistency with and without MH, and output distributions of FSQ and FSP" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 1. Mechanism-level evidence for scale alignment, distribution consistency, and the FSP decoding rule. Source: the conference manuscript, p. 8. Open the image for the full-resolution plots.</figcaption>
+</figure>
+<h2>Image And Audio Reconstruction</h2>
+<p>Within each modality, methods share the encoder-decoder, reconstruction losses, optimizer, and training budget, differing in their quantization or perturbation modules. The experiments do not use a discriminator. <strong>CVU</strong> is code-usage perplexity divided by codebook size, measuring balance rather than simply counting codes used at least once.</p>
+<p>At a nominal capacity of <strong>4096</strong>, the following results illustrate the comparison. FSQ and FSP use a factorized capacity of <strong>4375</strong>, so these are nearby-capacity comparisons, not identical codebook sizes.</p>
+<div class="markdown-table-wrap"><table class="markdown-table">
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">Actual capacity</th>
+<th style="text-align:right">COCO PSNR (dB)</th>
+<th style="text-align:right">COCO SSIM</th>
+<th style="text-align:right">LibriSpeech PESQ</th>
+<th style="text-align:right">LibriSpeech STOI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SimVQ</td>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">24.8338</td>
+<td style="text-align:right">0.7455</td>
+<td style="text-align:right">1.2519</td>
+<td style="text-align:right">0.3972</td>
+</tr>
+<tr>
+<td>FSQ</td>
+<td style="text-align:right">4375</td>
+<td style="text-align:right">24.4481</td>
+<td style="text-align:right">0.7273</td>
+<td style="text-align:right">2.3821</td>
+<td style="text-align:right">0.9182</td>
+</tr>
+<tr>
+<td>FSP</td>
+<td style="text-align:right">4375</td>
+<td style="text-align:right">24.8914</td>
+<td style="text-align:right">0.7473</td>
+<td style="text-align:right">2.5206</td>
+<td style="text-align:right">0.9257</td>
+</tr>
+<tr>
+<td>VP-VAE (MH)</td>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">24.6418</td>
+<td style="text-align:right">0.7481</td>
+<td style="text-align:right">2.4314</td>
+<td style="text-align:right">0.9214</td>
+</tr>
+</tbody>
+</table>
+</div><p>FSP has the highest COCO PSNR at every reported capacity, while VP-VAE and FSP occupy the top two positions for audio PESQ and STOI. This is <strong>not a sweep of every image metric</strong>: SimVQ has the best COCO LPIPS and rFID in the reported comparisons. Coupled VQ-VAE and SimVQ exhibit severe codebook collapse on the audio setup; these failures are specific to the tested backbones and training protocol.</p>
+<figure class="markdown-figure">
+  <a href="./assets/paper-main-results.png" target="_blank" rel="noopener"><img src="./assets/paper-main-results.png" width="1544" height="803" alt="Table 1: complete in-domain image and audio reconstruction results across four nominal codebook capacities" loading="lazy" decoding="async"></a>
+  <figcaption>Table 1. COCO and LibriSpeech results, including reconstruction metrics and normalized code-usage perplexity. The manuscript reports rKID scaled by 10<sup>3</sup>; dashes indicate training failure. Source: p. 7.</figcaption>
+</figure>
+<figure class="markdown-figure">
+  <a href="./assets/paper-reconstructions.png" target="_blank" rel="noopener"><img src="./assets/paper-reconstructions.png" width="1060" height="585" alt="Figure 2: original images and qualitative reconstructions, including an unseen ImageNet sample in the bottom row" loading="lazy" decoding="async"></a>
+  <figcaption>Figure 2. Qualitative reconstruction at a nominal capacity of 4096. The bottom row is an out-of-distribution ImageNet example; the other rows illustrate different image characteristics. Source: p. 20.</figcaption>
+</figure>
+<h2>Generalization And Downstream Generation</h2>
+<p><strong>Cross-dataset reconstruction:</strong> models trained on COCO and LibriSpeech are evaluated on ImageNet and Common Voice, respectively, <strong>without adaptation</strong>. At capacity 16384, MH-based VP-VAE reaches <strong>25.4548 dB PSNR on ImageNet</strong> and <strong>2.1565 PESQ / 0.8990 STOI on Common Voice</strong>. These are reconstruction tests under distribution shift, not joint image-audio modeling or semantic recognition benchmarks.</p>
+<p><strong>Autoregressive generation:</strong> frozen tokenizers feed identical 18-layer Transformers trained on COCO, evaluated with 5,000 generated samples. VP-VAE achieves the lowest reported <strong>KID (20.6388)</strong> and FSP the highest <strong>Recall (0.7542)</strong>, while SimVQ has the lowest <strong>FID (13.2357)</strong> and VQ-VAE the lowest <strong>NLL (8.9396)</strong>. This experiment shows a fidelity-diversity-predictability trade-off rather than one method winning every metric. Generation KID is separate from reconstruction rKID.</p>
+<h2>Efficiency And Scope</h2>
+<p>The general MH implementation pays for density estimation during training: the isolated module takes <strong>6.42-79.83 ms</strong> per batch of 1,024 latent tokens across target capacities, versus <strong>1.36-1.48 ms</strong> for FSP. Inference drops sampling and uses nearest-centroid lookup or scalar discretization; these module timings are <strong>not end-to-end codec latency</strong>.</p>
+<p>The paper demonstrates image and audio tokenization using separate modality-specific backbones. It does not establish a single jointly trained multimodal tokenizer. The MH implementation's training cost and FSP's bounded, approximately uniform latent assumption are distinct practical considerations.</p>
+<h2>Resources</h2>
+<ul>
+<li><a href="https://openreview.net/pdf?id=QoOG74NKO9">OpenReview paper</a></li>
+<li><a href="https://openreview.net/forum?id=QoOG74NKO9">OpenReview record</a></li>
+<li><a href="https://arxiv.org/abs/2602.17133">arXiv preprint</a></li>
+<li><a href="https://github.com/zhai-lw/VP-VAE">Public example code</a></li>
+</ul>
+<h2>Citation</h2>
+<pre><code class="language-bibtex">@inproceedings{zhai2027vpvae,
+  title = {{VP-VAE}: Rethinking Vector Quantization via Adaptive Vector Perturbation},
+  author = {Zhai, Linwei and Lin, Mingzhi and Ding, Han and Zhao, Cui and Wang, Fei and Wang, Ge and Wang, Zhi and Xi, Wei},
+  booktitle = {International Conference on Learning Representations},
+  year = {2027},
+  url = {https://openreview.net/forum?id=QoOG74NKO9}
+}
+</code></pre>
+
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

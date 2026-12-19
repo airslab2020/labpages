@@ -175,12 +175,48 @@ code {
   overscroll-behavior-x: contain;
 }
 
+.vpvae-paper .paper-hero-copy h1 {
+  font-size: 2.8rem;
+  line-height: 1.15;
+}
+
+.vpvae-paper .paper-hero-copy,
+.vpvae-paper .paper-hero-side,
+.vpvae-paper .paper-article,
+.vpvae-paper .paper-pill {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.vpvae-paper .paper-hero-copy h1,
+.vpvae-paper .paper-eyebrow,
+.vpvae-paper .paper-article h1,
+.vpvae-paper .paper-article h2,
+.vpvae-paper .paper-article h3 {
+  letter-spacing: 0;
+}
+
+.vpvae-paper .paper-panel,
+.vpvae-paper .markdown-figure img {
+  border-radius: 8px;
+}
+
+.vpvae-paper .markdown-table-wrap {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+}
+
 @media (max-width: 640px) {
   .dagr-paper .paper-hero-copy h1 {
     font-size: 2.1rem;
   }
 
   .mmegohand-paper .paper-hero-copy h1 {
+    font-size: 2rem;
+  }
+
+  .vpvae-paper .paper-hero-copy h1 {
     font-size: 2rem;
   }
 }
