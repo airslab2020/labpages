@@ -136,6 +136,12 @@ After editing note Markdown, regenerate the static note pages:
 node tools/generate-paper-pages.js
 ```
 
+### Adding a lab file template
+
+1. Place the editable file and optional preview in `notes/lab-templates/assets/`.
+2. Copy `notes/lab-templates/templates/01-paper-presentation.md` to a new numbered Markdown file in the same folder. Set `title`, `format` and `download`. Update or omit the other fields. The Markdown body is the expandable explanation. Asset paths start with `./assets/`.
+3. Run `node tools/generate-paper-pages.js --note=lab-templates`. The catalog uses filename order and calculates its own count and numbering.
+
 ## Adding A Publication
 
 Add a new row to `assets/js/data/publications.js` in the format:

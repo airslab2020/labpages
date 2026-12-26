@@ -345,18 +345,9 @@ code {
 }
 
 .note-brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: linear-gradient(135deg, #4338ca 0%, #14b8a6 100%);
-  color: #fff;
-  font-family: "Exo", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 800;
-  box-shadow: 0 14px 32px rgba(67, 56, 202, 0.24);
+  flex: none;
+  width: 60px;
+  height: 60px;
 }
 
 .note-brand-copy {
@@ -471,6 +462,135 @@ code {
   object-fit: cover;
   width: 100%;
   border-radius: 18px;
+}
+
+.template-note-page {
+  min-height: 100vh;
+}
+
+.template-note-page .note-hero {
+  padding: 32px 0;
+}
+
+.template-note-page .note-hero h1 {
+  margin: 14px 0;
+  font-size: clamp(2rem, 6vw, 3.65rem);
+  line-height: 1.2;
+}
+
+.template-note-page .note-summary {
+  margin-top: 12px;
+  font-size: 1.05rem;
+}
+
+.catalog-heading,
+.template-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.95rem;
+  color: var(--note-muted);
+}
+
+.catalog-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.catalog-heading h2 {
+  margin: 0;
+  color: #003826;
+}
+
+.template-list {
+  list-style: none;
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.template-item {
+  --inset: clamp(18px, 3vw, 32px);
+  padding: var(--inset);
+  scroll-margin-top: 200px;
+}
+
+.template-info {
+  display: flex;
+  align-items: center;
+  gap: var(--inset);
+}
+
+.template-preview {
+  width: 39%;
+  border-radius: 12px;
+  border: 1px solid var(--note-line);
+}
+
+.template-info h2 {
+  margin: 0;
+  line-height: 1.35;
+  font-size: clamp(1.3rem, 3vw, 1.85rem);
+}
+
+.template-info h2 span {
+  margin-right: 6px;
+  color: #94661b;
+  font-family: "Exo", sans-serif;
+}
+
+.template-info p {
+  margin: 12px 0 20px;
+  color: var(--note-muted);
+}
+
+.note-download {
+  min-height: 44px;
+  padding-inline: 22px;
+  background: #003826;
+  color: white;
+  font-weight: 700;
+}
+
+.note-download:hover,
+.note-download:focus-visible {
+  background: #065641;
+}
+
+.template-item details {
+  margin-top: var(--inset);
+  border-top: 1px solid var(--note-line);
+}
+
+.template-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-top: 16px;
+  color: #003826;
+}
+
+.template-description {
+  line-height: 1.9;
+}
+
+.template-description strong {
+  color: #003826;
+}
+
+@media (max-width: 700px) {
+  .template-info {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .template-preview {
+    width: 100%;
+  }
+
+  .template-note-page .note-hero {
+    padding: 20px 0;
+  }
 }
 
 .note-section {

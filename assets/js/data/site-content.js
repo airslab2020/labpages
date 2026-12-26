@@ -5,10 +5,8 @@
     title: "XJTU AIRS Lab",
     brandMark: "X",
     footerMark: "X",
-    logoMark: "./assets/media/branding/airs-lab-mark.svg",
-    logoMarkAlt: "AIRS Lab logo mark",
-    logoLockup: "./assets/media/branding/airs-lab-logo.svg",
-    logoLockupAlt: "XJTU AIRS Lab logo",
+    logoMark: "./assets/media/branding/XJTU-AIRS-Crest.svg",
+    logoMarkAlt: "XJTU AIRS Lab crest",
     tagline: "Artificial Intelligence, Interaction, and Real-World Systems",
     description:
       "XJTU AIRS Lab explores AI, interaction, and real-world systems across wireless and wearable sensing, multimodal learning, and efficient edge intelligence.",
@@ -2753,8 +2751,18 @@
 
   SiteContent.notes = {
     intro:
-      "This page keeps the group's long-form internal knowledge pages in one place, separate from the photo gallery. It is the right home for onboarding resources, shared references, and living documentation.",
+      "Find lab templates, reading guides, onboarding materials, and shared research resources.",
     items: [
+      {
+        slug: "lab-templates",
+        title: "实验室文件模板",
+        date: "December 26, 2026",
+        tags: "Lab Templates",
+        cardCover: SiteContent.site.logoMark,
+        coverAlt: "XJTU AIRS Lab 盾徽",
+        text:
+          "按用途查找 AIRS Lab 常用文件模板，查看说明并下载可编辑的原文件。"
+      },
       {
         slug: "sensing-foundation-models",
         title: "多模态基座模型论文阅读",

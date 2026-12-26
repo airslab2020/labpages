@@ -236,7 +236,7 @@ function noteCoverSvg(note) {
 }
 
 function navMarkup(siteContent, basePath, sectionLabel) {
-  const brandMark = siteContent.site.brandMark || "XJ";
+  const logo = basePath + siteContent.site.logoMark.replace(/^\.\//, "");
   const items = siteContent.site.nav
     .map((item) => `<a href="${basePath}${item.href.replace("./", "")}">${escapeHtml(item.label)}</a>`)
     .join("");
@@ -244,7 +244,7 @@ function navMarkup(siteContent, basePath, sectionLabel) {
   return `<header class="${sectionLabel === "note" ? "note-header" : "paper-header"}">
     <div class="${sectionLabel === "note" ? "note-shell note-nav-shell" : "paper-shell paper-nav-shell"}">
       <a class="${sectionLabel === "note" ? "note-brand" : "paper-brand"}" href="${basePath}index.html">
-        <span class="${sectionLabel === "note" ? "note-brand-mark" : "paper-brand-mark"}">${escapeHtml(brandMark)}</span>
+        <img class="${sectionLabel}-brand-mark" src="${escapeHtml(logo)}" alt="">
         <span class="${sectionLabel === "note" ? "note-brand-copy" : "paper-brand-copy"}">
           <strong>${escapeHtml(siteContent.site.title)}</strong>
           <small>${sectionLabel === "note" ? "Notes" : "Publication Detail"}</small>
@@ -467,6 +467,58 @@ Use this note to record a fuller story, a research insight, a group event, or a 
 `;
 }
 
+function templateCatalog(dir, title, eyebrow, summary) {
+  const folder = path.join(dir, "templates");
+  const files = fs.readdirSync(folder).filter(file => file.endsWith(".md"))
+    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const entries = files.map((file, index) => {
+    const { meta, body } = parseFrontmatter(fs.readFileSync(path.join(folder, file), "utf8"));
+    if (!meta.title || !meta.download || !meta.format) {
+      throw new Error(`Missing title, download or format in ${file}`);
+    }
+    for (const asset of [meta.download, meta.preview].filter(Boolean)) {
+      if (!fs.existsSync(path.join(dir, asset))) throw new Error(`Missing ${asset} in ${file}`);
+    }
+    const name = escapeHtml(meta.title);
+    const id = escapeHtml(path.basename(file, ".md"));
+    const preview = meta.preview
+      ? `<img class="template-preview" src="${escapeHtml(meta.preview)}" alt="${name}预览">` : "";
+    const details = body.trim() ? `<details>
+            <summary>${escapeHtml(meta.detailsLabel || "使用说明")}</summary>
+            <div class="template-description">${markdownToHtml(body)}</div>
+          </details>` : "";
+    return `<li class="note-panel template-item" id="${id}">
+          <div class="template-info">
+            ${preview}
+            <div>
+              <h2><span>${String(index + 1).padStart(2, "0")}</span> ${name}</h2>
+              ${meta.summary ? `<p>${escapeHtml(meta.summary)}</p>` : ""}
+              <div class="template-actions">
+                <a class="note-link-chip note-download" href="${escapeHtml(meta.download)}" download="${escapeHtml(meta.downloadName || "")}" aria-label="下载${name}">下载模板</a>
+                <span>${escapeHtml(meta.format)}${meta.pages ? `，${escapeHtml(meta.pages)} 页` : ""}</span>
+              </div>
+            </div>
+          </div>
+          ${details}
+        </li>`;
+  });
+
+  return `<div class="note-shell">
+      <header class="note-hero">
+        <a class="note-eyebrow" href="../../notes.html">‹ 返回 Notes</a>
+        <h1>${escapeHtml(title)}</h1>
+        <p class="note-summary">${escapeHtml(summary)}</p>
+      </header>
+      <div class="catalog-heading">
+        <h2 class="note-eyebrow">${escapeHtml(eyebrow)}</h2>
+        <span>共 ${entries.length} 个模板</span>
+      </div>
+      <ol class="template-list">
+        ${entries.join("\n        ")}
+      </ol>
+    </div>`;
+}
+
 function notePageHtml(siteContent, note, meta, articleHtml) {
   const title = meta.title || note.title;
   const summary = meta.summary || note.text;
@@ -493,7 +545,9 @@ function notePageHtml(siteContent, note, meta, articleHtml) {
 <body${bodyClass}>
   ${navMarkup(siteContent, "../../", "note")}
   <main class="note-main">
-    <section class="note-hero">
+    ${meta.layout === "template-catalog"
+      ? templateCatalog(path.join(root, "notes", note.slug), title, eyebrow, summary)
+      : `<section class="note-hero">
       <div class="note-shell note-hero-grid">
         <div class="note-hero-copy">
           <p class="note-eyebrow">${escapeHtml(eyebrow)}</p>
@@ -520,7 +574,7 @@ function notePageHtml(siteContent, note, meta, articleHtml) {
           ${articleHtml}
         </article>
       </div>
-    </section>
+    </section>`}
   </main>
 </body>
 </html>
@@ -596,11 +650,6 @@ function generateNoteFiles(siteContent) {
     ensureDir(dir);
     ensureDir(assetsDir);
 
-    if ((overwrite || !note.cover || note.cover.endsWith(".svg")) && (!fs.existsSync(coverFile) || overwrite)) {
-      fs.writeFileSync(coverFile, noteCoverSvg(note), "utf8");
-      assetsCreated += 1;
-    }
-
     if (!fs.existsSync(markdownFile) || overwrite) {
       fs.writeFileSync(markdownFile, defaultNoteMarkdown(note), "utf8");
       markdownWritten += 1;
@@ -608,6 +657,10 @@ function generateNoteFiles(siteContent) {
 
     const source = fs.readFileSync(markdownFile, "utf8");
     const { meta, body } = parseFrontmatter(source);
+    if (meta.layout !== "template-catalog" && (overwrite || !note.cover || note.cover.endsWith(".svg")) && (!fs.existsSync(coverFile) || overwrite)) {
+      fs.writeFileSync(coverFile, noteCoverSvg(note), "utf8");
+      assetsCreated += 1;
+    }
     fs.writeFileSync(htmlFile, notePageHtml(siteContent, note, meta, markdownToHtml(body)), "utf8");
     htmlWritten += 1;
   });

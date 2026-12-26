@@ -260,18 +260,9 @@ a {
 }
 
 .paper-brand-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
-  color: #fff;
-  font-family: "Exo", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 800;
-  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.24);
+  flex: none;
+  width: 60px;
+  height: 60px;
 }
 
 .paper-brand-copy {

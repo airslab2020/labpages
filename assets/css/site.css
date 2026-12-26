@@ -171,6 +171,9 @@ select {
 }
 
 .brand-mark--logo {
+  flex: none;
+  width: 60px;
+  height: 60px;
   background: none;
   box-shadow: none;
   border-radius: 0;
@@ -178,8 +181,8 @@ select {
 
 .brand-mark img {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-copy {
@@ -2124,6 +2127,12 @@ a.news-title:focus-visible {
   object-fit: cover;
 }
 
+.note-card[href="./notes/lab-templates/index.html"] .note-card-cover {
+  object-fit: contain;
+  padding: 5%;
+  background: #faf8f1;
+}
+
 .note-card[href="./notes/sensing-foundation-models/index.html"] .note-card-cover {
   object-fit: contain;
   background: #fff;
@@ -2197,6 +2206,9 @@ a.news-title:focus-visible {
 }
 
 .footer-badge--logo {
+  flex-basis: 72px;
+  width: 72px;
+  height: 72px;
   background: none;
   border: 0;
   box-shadow: none;
@@ -2206,8 +2218,8 @@ a.news-title:focus-visible {
 
 .footer-badge img {
   display: block;
-  width: 44px;
-  height: 44px;
+  width: 100%;
+  height: 100%;
 }
 
 .footer-title {
