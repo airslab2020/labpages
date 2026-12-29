@@ -24,10 +24,11 @@ the moving published date range. The October 29, 2026 research meeting is replac
 by IMWUT paper revision from 14:00–20:00 Beijing time. The November 5 research
 meeting remains 16:00–18:00.
 
-Spring 2027 starts on Monday, February 22. Professional English Practice runs
-Wednesdays 10:00–12:00 in weeks 1–8. Its public title includes room 4-2216.
+Spring 2027 starts on Monday, February 22. Virtual Reality Technology runs
+Mondays 14:00–18:00 in room 3-6007 in weeks 1–10. Professional English Practice
+runs Wednesdays 10:00–12:00 in room 4-2216 in weeks 1–8.
 Advanced Computer Networks runs Saturdays 10:00–12:00 and 14:00–16:00 in
-weeks 1, 2, 7 and 8 only. Both classes are busy periods in Beijing time.
+weeks 1, 2, 7 and 8 only. All three courses are busy periods in Beijing time.
 
 Install `tools/calendar-requirements.txt`, then run `python tools/sync-calendar.py`.
 The script expands recurring events from 60 days ago to 366 days ahead. Failed
