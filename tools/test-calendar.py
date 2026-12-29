@@ -1,5 +1,5 @@
 import importlib.util
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 import unittest
 
@@ -50,6 +50,23 @@ class CalendarTests(unittest.TestCase):
         meetings = [e for e in data["events"] if e["title"] == "科研组会"]
         self.assertEqual([e["start"] for e in meetings], ["2026-11-05T16:00:00+08:00"])
         self.assertTrue(all(e["end"].endswith("T18:00:00+08:00") for e in meetings))
+
+    def test_spring_2027_teaching_schedule(self):
+        data = sync.convert(sync.SUPPLEMENT.read_bytes(), datetime(2027, 2, 1, tzinfo=timezone.utc))
+        week_one = date(2027, 2, 22)
+        for title, weeks, weekday, hours in [
+            ("专业英语实践（4-2216）", range(1, 9), 2, (10,)),
+            ("高等计算机网络", (1, 2, 7, 8), 5, (10, 14)),
+        ]:
+            with self.subTest(course=title):
+                expected = []
+                for week in weeks:
+                    day = week_one + timedelta(weeks=week - 1, days=weekday)
+                    for hour in hours:
+                        expected.append((f"{day}T{hour}:00:00+08:00", f"{day}T{hour + 2}:00:00+08:00"))
+                classes = [e for e in data["events"] if e["title"] == title]
+                self.assertEqual([(e["start"], e["end"]) for e in classes], expected)
+                self.assertTrue(all(e["kind"] == "busy" and not e["allDay"] for e in classes))
 
     def test_october_29_replaces_research_meeting(self):
         data = sync.convert(sync.SUPPLEMENT.read_bytes(), datetime(2026, 10, 28, tzinfo=timezone.utc))
