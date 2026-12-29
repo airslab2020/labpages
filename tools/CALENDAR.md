@@ -17,10 +17,13 @@ The underlying iCloud feed is public: do not add sensitive details to it.
 
 Recurring website schedules are defined in `tools/calendar-supplement.ics` and
 merged with iCloud events during each sync. These entries are not written back to
-Apple Calendar. Thesis progress meetings run every two Saturdays from October 31
-through December 2026, then weekly from January 2, 2027 at 20:00–21:00 Beijing
-time, ending in March 2027 (last meeting: March 27). Recurrences are expanded into
-the moving published date range. The October 29, 2026 research meeting is replaced
+Apple Calendar. Recurrences are expanded into the moving published date range.
+
+Thesis progress checks (研三毕业进度检查) run on Mondays 19:00–20:00 Beijing
+time from January 4 through March 15, 2027, inclusive. February 8 is skipped
+for the Spring Festival holiday, leaving ten sessions.
+
+The October 29, 2026 research meeting is replaced
 by IMWUT paper revision from 14:00–20:00 Beijing time. The November 5 research
 meeting remains 16:00–18:00.
 
